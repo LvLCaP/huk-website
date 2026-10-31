@@ -6,9 +6,7 @@ ROOT = Path(__file__).parent
 SITE = "https://hukinteractive.io"
 PUB = "ca-pub-5303891145826475"
 EMAIL = "gubin2423@gmail.com"
-KS = "https://www.kickstarter.com/projects/hukinteractive/tire-empire-a-tire-factory-tycoon-game"
 SMARTBNB_IOS = "https://apps.apple.com/us/app/smartbnb/id6792449886"
-BRX_IOS = "https://apps.apple.com/us/app/blockrunner-x/id6758046092"
 
 NAV = [
     ("/", "Home", "home"),
@@ -61,8 +59,8 @@ def page(
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20260818" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20260908b" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   [{{
@@ -77,9 +75,7 @@ def page(
       "https://www.youtube.com/@HukInteractive",
       "https://www.instagram.com/hukinteractive/",
       "https://x.com/hukinteractive",
-      "https://www.patreon.com/c/Hukinteractive",
-      "https://discord.gg/GKa2yTp5jG",
-      "{KS}"
+      "https://discord.gg/GKa2yTp5jG"
     ]
   }},
   {{
@@ -98,7 +94,6 @@ def page(
       <a class="logo" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34" />Huk Interactive</a>
       <nav class="nav" aria-label="Primary">{nav}</nav>
       <div class="header-cta">
-        <a class="btn btn-primary" href="https://ko-fi.com/hukinteractive" target="_blank" rel="noopener noreferrer">Support the studio</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -118,7 +113,6 @@ def page(
           <a href="/about/">About</a>
           <a href="/blog/">Blog</a>
           <a href="/contact/">Contact</a>
-          <a href="{KS}" target="_blank" rel="noopener noreferrer">Kickstarter</a>
         </div>
         <div class="footer-links">
           <a href="/privacy/">Privacy Policy</a>
@@ -130,7 +124,7 @@ def page(
       <p class="legal">© 2026 Huk Interactive. All rights reserved.</p>
     </div>
   </footer>
-  <script src="/script.js?v=20260816"></script>
+  <script src="/script.js?v=20260908"></script>
 </body>
 </html>
 """
@@ -159,11 +153,13 @@ def render_pills(pills):
     return "".join(html)
 
 
-def project_card(href, img, name, blurb, pills):
+def project_card(href, img, name, blurb, pills, kind="game"):
+    label = "Game" if kind == "game" else "App"
     return f"""
-        <article class="project-card">
+        <article class="project-card" data-kind="{kind}" data-reveal>
           <a class="thumb" href="{href}"><img src="{img}" alt="{name} icon" width="108" height="108" /></a>
           <div class="body">
+            <span class="kind-tag">{label}</span>
             <h3><a href="{href}">{name}</a></h3>
             <p>{blurb}</p>
             <div class="pills">{render_pills(pills)}</div>
@@ -171,28 +167,37 @@ def project_card(href, img, name, blurb, pills):
         </article>"""
 
 
+TILL_IOS = "https://apps.apple.com/us/app/id6801702190"
+NOOK_IOS = "https://apps.apple.com/us/app/id6801847990"
+
 PROJECTS = [
-    ("/projects/tire-empire/", "/assets/projects/tire-empire.svg", "Tire Empire",
-     "A tire factory tycoon. Live on Kickstarter — back the plant.",
-     [("live", "Kickstarter", KS)]),
-    ("/projects/block-runner-x/", "/assets/projects/brx.png", "Block Runner X",
-     "Fast voxel runner with coin trails. Out now on the App Store.",
-     [("live", "Live"), ("", "iOS", BRX_IOS)]),
-    ("/projects/smartbnb/", "/assets/projects/smartbnb.png", "SmartBNB",
-     "Operations hub for rental property teams. Available on the App Store.",
-     [("live", "Live"), ("", "iOS", SMARTBNB_IOS), ("", "Android")]),
-    ("/projects/till/", "/assets/projects/till.png", "Till",
+    ("/projects/tire-empire/", "/assets/projects/tire-empire.png", "Tire Empire Idle Factory",
+     "Idle tire plant. Build the line, stack the rubber, grow the factory.",
+     [("ship", "Preparing for App Store"), ("", "iOS")], "game"),
+    ("/projects/till/", "/assets/projects/till.png", "Till: Make Change",
      "A 30-second cashier shift. Make exact change. Keep the combo alive.",
-     [("review", "App Store review"), ("", "iOS")]),
+     [("live", "Live"), ("", "iOS", TILL_IOS)], "game"),
     ("/projects/nook-sort/", "/assets/projects/nook.png", "Nook Sort",
      "Cozy book-sorting puzzle. Fill a shelf, lock the color, keep the shop.",
-     [("dev", "In development"), ("", "iOS")]),
-    ("/projects/samurai-vs-yoikai/", "/assets/projects/svy.png", "Samurai vs Yoikai",
-     "Lane defense where a samurai holds the line against demons.",
-     [("dev", "In development"), ("", "iOS"), ("", "Android")]),
-    ("/projects/samurun/", "/assets/projects/sr.png", "SamuRun",
-     "Samurai endless runner inspired by arcade classics.",
-     [("dev", "In development"), ("", "iOS"), ("", "Android")]),
+     [("live", "Live"), ("", "iOS", NOOK_IOS)], "game"),
+    ("/projects/sudoku-ink/", "/assets/projects/sudoku-ink.svg", "Sudoku Ink",
+     "Classic 9×9 sudoku with ink-dark grids and a clean one-thumb flow.",
+     [("review", "Waiting for review"), ("", "iOS")], "game"),
+    ("/projects/smartbnb/", "/assets/projects/smartbnb.png", "SmartBNB",
+     "Operations hub for rental property teams. Live on the App Store.",
+     [("live", "Live"), ("", "iOS", SMARTBNB_IOS)], "app"),
+    ("/projects/tucson-appliance/", "/assets/projects/tucson-appliance.png", "Tucson Appliance Repair",
+     "Book a washer, fridge, or oven repair in Tucson. Jobs, quotes, and status in one app.",
+     [("live", "Live"), ("", "iOS")], "app"),
+    ("/projects/ownerlot/", "/assets/projects/ownerlot.svg", "OwnerLot",
+     "Private-owner car marketplace. List a vehicle, chat with buyers, keep the deal on the lot.",
+     [("review", "Waiting for review"), ("", "iOS")], "app"),
+    ("/projects/outflow/", "/assets/projects/outflow.png", "Outflow: Subscription Tracker",
+     "See what leaves the account every month. Recurring bills, one floor number.",
+     [("review", "Waiting for review"), ("", "iOS")], "app"),
+    ("/projects/invoice-sender/", "/assets/projects/invoice-sender.svg", "Invoice Sender",
+     "Write an invoice, send it, get paid. Built for freelancers who hate extra tabs.",
+     [("review", "Waiting for review"), ("", "iOS")], "app"),
 ]
 
 
@@ -217,29 +222,35 @@ def software_ld(name, desc, url, app_id=None, category="Game"):
 page(
     "/",
     "Huk Interactive — Game and App Studio",
-    "Huk Interactive is an independent studio in Ukraine. We build mobile games and apps: Block Runner X, Till, Nook Sort, SmartBNB, and more.",
+    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Sudoku Ink, SmartBNB, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Sudoku Ink</span><span>SmartBNB</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Sudoku Ink</span><span>SmartBNB</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+      </div>
+    </div>
     <section class="hero" id="home">
       <div class="container hero-inner">
         <div>
-          <span class="eyebrow">Studio in Ukraine</span>
-          <h1>Games and apps, shipped with care.</h1>
-          <p class="lead">We are a small team making arcade games, cozy puzzles, and useful tools. Unity, native iOS, and Android — from first sketch to the store.</p>
+          <span class="eyebrow"><i class="live-dot"></i>Studio live · Ukraine</span>
+          <h1>Arcade games.<br />Useful apps.<br />Shipped this year.</h1>
+          <p class="lead">Huk Interactive is a small studio making idle tycoons, cozy puzzles, and tools people actually open. Unity and native iOS — from first sketch to the store.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/projects/">See what we are building</a>
-            <a class="btn btn-ghost" href="{KS}" target="_blank" rel="noopener noreferrer">Kickstarter</a>
+            <a class="btn btn-primary" href="/projects/">Play the catalog</a>
+            <a class="btn btn-ghost" href="/projects/tire-empire/">Tire Empire</a>
           </div>
           <div class="metrics">
-            <div><strong>7</strong>active projects</div>
-            <div><strong>iOS + Android</strong>store-ready builds</div>
+            <div><strong data-count="9">9</strong>titles in App Store Connect</div>
+            <div><strong data-count="4">4</strong>ready for the store</div>
             <div><strong>2026</strong>shipping year</div>
           </div>
         </div>
         <div class="hero-mosaic" aria-hidden="true">
-          <a class="mosaic-card" href="/projects/block-runner-x/"><img src="/assets/projects/brx.png" alt="" /><span>Block Runner X</span></a>
+          <a class="mosaic-card is-hot" href="/projects/tire-empire/"><img src="/assets/projects/tire-empire.png" alt="" /><span>Tire Empire</span></a>
           <a class="mosaic-card" href="/projects/till/"><img src="/assets/projects/till.png" alt="" /><span>Till</span></a>
           <a class="mosaic-card" href="/projects/nook-sort/"><img src="/assets/projects/nook.png" alt="" /><span>Nook Sort</span></a>
-          <a class="mosaic-card" href="/projects/smartbnb/"><img src="/assets/projects/smartbnb.png" alt="" /><span>SmartBNB</span></a>
+          <a class="mosaic-card" href="/projects/sudoku-ink/"><img src="/assets/projects/sudoku-ink.svg" alt="" /><span>Sudoku Ink</span></a>
         </div>
       </div>
     </section>
@@ -247,11 +258,13 @@ page(
     <section>
       <div class="container ks-banner">
         <div>
-          <p class="section-kicker">On Kickstarter</p>
-          <h2>Tire Empire</h2>
-          <p class="muted">A tire factory tycoon. Back the campaign and help us ship the plant.</p>
+          <p class="section-kicker">Now shipping</p>
+          <h2>Tire Empire Idle Factory</h2>
+          <p class="muted">The plant is in App Store Connect — preparing for submission.</p>
         </div>
-        <a class="btn btn-primary" href="{KS}" target="_blank" rel="noopener noreferrer">View on Kickstarter</a>
+        <div class="hero-actions" style="margin:0">
+          <a class="btn btn-primary" href="/projects/tire-empire/">See the game</a>
+        </div>
       </div>
     </section>
 
@@ -260,10 +273,10 @@ page(
         <p class="section-kicker">What we do</p>
         <h2>A studio that ships both play and product.</h2>
         <div class="feature-grid" style="margin-top:28px">
-          <article class="card"><div class="icon">▶</div><h3>Mobile game development</h3><p>Arcade runners, defense games, and casual puzzles built in Unity and Swift. Tight loops, clear juice, store-ready builds.</p></article>
-          <article class="card"><div class="icon">⌂</div><h3>Apps for real work</h3><p>SmartBNB and other tools for teams who need dashboards, roles, tasks, and offline-friendly sync — not another spreadsheet.</p></article>
-          <article class="card"><div class="icon">✦</div><h3>Art, UI, and feel</h3><p>Readable icons, animation, and menus that stay alive when the world pauses. We sweat the first ten seconds.</p></article>
-          <article class="card"><div class="icon">◎</div><h3>Live ops and ads</h3><p>AdMob, rewarded ads, IAP, and retention experiments. We treat monetization as part of the design, not a sticker on top.</p></article>
+          <article class="card" data-reveal><div class="icon">▶</div><h3>Mobile game development</h3><p>Idle factories, cashier arcade, cozy sorts, and ink-dark sudoku. Tight loops, readable juice, store-ready builds.</p></article>
+          <article class="card" data-reveal><div class="icon">⌂</div><h3>Apps for real work</h3><p>Rentals, cars, invoices, subscriptions, and a local repair shop — tools with a game-studio finish.</p></article>
+          <article class="card" data-reveal><div class="icon">✦</div><h3>Art, UI, and feel</h3><p>Icons you can read at thumb size. Menus that stay alive. The first ten seconds have to feel like a hit.</p></article>
+          <article class="card" data-reveal><div class="icon">◎</div><h3>Live ops and ads</h3><p>AdMob, rewarded ads, IAP, and retention experiments. Monetization is part of the design, not a sticker.</p></article>
         </div>
       </div>
     </section>
@@ -273,32 +286,12 @@ page(
         <div class="section-head">
           <div>
             <p class="section-kicker">Now in production</p>
-            <h2>Projects we are working on</h2>
+            <h2>Nine titles. One studio.</h2>
           </div>
           <a class="btn btn-ghost" href="/projects/">All projects</a>
         </div>
         <div class="project-grid">
           {''.join(project_card(*p) for p in PROJECTS)}
-        </div>
-      </div>
-    </section>
-
-    <section class="sponsors" id="sponsors">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Support</p>
-            <h2>Sponsors keep the lights on</h2>
-          </div>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://www.patreon.com/c/Hukinteractive" target="_blank" rel="noopener noreferrer">Patreon</a>
-            <a class="btn btn-ghost" href="https://ko-fi.com/hukinteractive" target="_blank" rel="noopener noreferrer">Ko-fi</a>
-          </div>
-        </div>
-        <p class="muted" style="margin-bottom:18px">We build from Ukraine, often through power cuts. A one-time gift of $300 or more is listed here.</p>
-        <div class="sponsor-table">
-          <div class="sponsor-row sponsor-head"><span>Name</span><span>Tier</span><span>Since</span></div>
-          <div class="sponsor-row"><span>Your name can be first</span><span>—</span><span>—</span></div>
         </div>
       </div>
     </section>
@@ -327,13 +320,18 @@ page(
 page(
     "/projects/",
     "Projects — Huk Interactive",
-    "Current Huk Interactive projects: Block Runner X, Till, Nook Sort, SmartBNB, Samurai vs Yoikai, and SamuRun.",
+    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Sudoku Ink, SmartBNB, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <section class="page-hero">
       <div class="container">
         <p class="breadcrumbs"><a href="/">Home</a> / Projects</p>
-        <h1>What we are building now</h1>
-        <p class="lead">Games you can play in a minute, and one operations app for rental teams. Live, in review, or in active development.</p>
+        <h1>The board</h1>
+        <p class="lead">Everything in App Store Connect right now — games you can play in a minute, and tools that keep a business moving.</p>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-chip is-active" data-filter="all">All 9</button>
+          <button type="button" class="filter-chip" data-filter="game">Games</button>
+          <button type="button" class="filter-chip" data-filter="app">Apps</button>
+        </div>
       </div>
     </section>
     <section>
@@ -385,32 +383,10 @@ def project_page(slug, name, img, status_pills, lead, body, app_id=None, categor
 
 
 project_page(
-    "block-runner-x",
-    "Block Runner X",
-    "/assets/projects/brx.png",
-    [("live", "Live on App Store"), ("", "iOS", BRX_IOS), ("", "Endless runner")],
-    "A fast voxel runner with coin trails. Jump, slide, and chase a cleaner line.",
-    """
-        <p>Block Runner X is our live endless runner. The world is built from chunks you can read at speed: coins pull the eye, gaps ask for a jump, and a miss should restart before frustration sets in.</p>
-        <h2>Why we made it</h2>
-        <p>We wanted a runner that feels like an arcade cabinet — short sessions, readable danger, and a score you can beat on the next train ride. Voxel art keeps the silhouette clear on a phone.</p>
-        <h2>What you play</h2>
-        <ul>
-          <li>Lane running with jump and slide timing</li>
-          <li>Coin trails that teach the good line</li>
-          <li>Quick restarts so a crash is part of the loop, not the end of the night</li>
-        </ul>
-        <p>Block Runner X is available on the App Store. Support and privacy for the game live on this site, same as our other titles.</p>
-    """,
-    app_id="6758046092",
-    extra_links='<a class="btn btn-primary" href="https://apps.apple.com/us/app/blockrunner-x/id6758046092" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
-)
-
-project_page(
     "till",
-    "Till",
+    "Till: Make Change",
     "/assets/projects/till.png",
-    [("review", "Waiting for App Store review"), ("", "iOS"), ("", "Arcade")],
+    [("live", "Ready for distribution"), ("", "iOS", TILL_IOS), ("", "Arcade")],
     "A 30-second cashier shift. A customer overpays. You make exact change before they walk.",
     """
         <p>Till is a one-thumb money game. You see TOTAL, PAID, and the change due. Tap bills and coins until the drawer is exact. The fewest pieces is a Perfect. Miss or stall and the combo dies.</p>
@@ -418,33 +394,35 @@ project_page(
         <p>Each shift is short on purpose. Thirty seconds is enough to feel clever and not enough to get comfortable. Daily modifiers change the rush: Black Friday, coin hops, big spenders, happy hour. Play once a day if you want the streak. Bank tips for longer shifts, more patience, and hotter combos.</p>
         <h2>Monetization we actually designed</h2>
         <p>A short ad can keep the shop open for ten more seconds or double the tips. No Ads and a starter pack are one-time purchases. There is no account. Progress stays on the iPhone. Apple handles every purchase.</p>
-        <p>Till is in App Store review. When it is live, this page will carry the store link.</p>
+        <p>Till 1.2.0 is ready for distribution on the App Store.</p>
     """,
     app_id="6801702190",
+    extra_links=f'<a class="btn btn-primary" href="{TILL_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
 )
 
 project_page(
     "nook-sort",
     "Nook Sort",
     "/assets/projects/nook.png",
-    [("dev", "In development"), ("", "iOS"), ("", "Puzzle")],
+    [("live", "Ready for distribution"), ("", "iOS", NOOK_IOS), ("", "Puzzle")],
     "A cozy shelf-sorting puzzle. Drag books onto a matching shelf, lock a color, and keep the shop tidy.",
     """
-        <p>Nook Sort (also called Book Nook in the build) is our quiet puzzle. Books wait on the right. You drag them onto a shelf of the same color. Fill a shelf and it locks. Clear every shelf and the shop stays open.</p>
+        <p>Nook Sort is our quiet puzzle. Books wait on the right. You drag them onto a shelf of the same color. Fill a shelf and it locks. Clear every shelf and the shop stays open.</p>
         <h2>How a nook works</h2>
         <p>A full matching shelf is the win condition for that row. An empty shelf is a workbench — park a book there when the move is stuck, then place it when a color opens. Campaign shelves get tighter as you go. Today’s nook is a fresh layout each day if you want a streak without a campaign grind.</p>
         <h2>Help without spoiling the think</h2>
         <p>Undo, a hint, or one extra empty shelf can unstick a board. Those can come from a short ad or from coins. No Ads and a starter pack are optional. No login. Progress stays on the device.</p>
-        <p>We are finishing store materials and the first live campaign. This page is the public home for the game while it is in development.</p>
+        <p>Nook Sort 1.0.9 is ready for distribution on the App Store.</p>
     """,
     app_id="6801847990",
+    extra_links=f'<a class="btn btn-primary" href="{NOOK_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
 )
 
 project_page(
     "smartbnb",
     "SmartBNB",
     "/assets/projects/smartbnb.png",
-    [("live", "Live on App Store"), ("", "iOS", SMARTBNB_IOS), ("", "Android"), ("", "App")],
+    [("live", "Ready for distribution"), ("", "iOS", SMARTBNB_IOS), ("", "App")],
     "An operations hub for rental property teams — owners, managers, staff, and tenants in one workspace.",
     """
         <p>SmartBNB is not a game. It is the app for people who run short-term and long-term rentals and are tired of chats, notes, and spreadsheets that do not talk to each other. It is live on the App Store for iOS.</p>
@@ -458,7 +436,7 @@ project_page(
         <h2>What is in the product</h2>
         <p>Role-specific dashboards. Properties with occupied and vacant status. Tasks with triage colors. A three-step clean protocol (photos before, inventory and lock PIN, photos after). Team chats by property. Custom roles so a bookkeeper does not get the same buttons as a handyman. Voice capture for a quick task. Offline-friendly workspace sync.</p>
         <h2>Pricing</h2>
-        <p>A 30-day trial for the working roles, then a low monthly subscription. Tenants stay free. iOS is native SwiftUI and available now. Android is still in development.</p>
+        <p>A 30-day trial for the working roles, then a low monthly subscription. Tenants stay free. iOS is native SwiftUI. Version 2.0.8 is ready for distribution.</p>
     """,
     app_id="6792449886",
     category="BusinessApplication",
@@ -467,43 +445,94 @@ project_page(
 
 project_page(
     "tire-empire",
-    "Tire Empire",
-    "/assets/projects/tire-empire.svg",
-    [("live", "On Kickstarter", KS)],
-    "A tire factory tycoon. Build the plant, keep the line moving, and grow the empire.",
-    f"""
-        <p>Tire Empire is our factory tycoon: you run a tire plant, balance machines, workers, and demand, and try not to stall the line.</p>
-        <p>The campaign is live on Kickstarter. Backing it is the fastest way to get into the build and help us ship.</p>
-        <p><a href="{KS}" target="_blank" rel="noopener noreferrer">Open the Kickstarter page</a>.</p>
-    """,
-    extra_links=f'<a class="btn btn-primary" href="{KS}" target="_blank" rel="noopener noreferrer">Back on Kickstarter</a>',
-)
-
-project_page(
-    "samurai-vs-yoikai",
-    "Samurai vs Yoikai",
-    "/assets/projects/svy.png",
-    [("dev", "In development"), ("", "iOS"), ("", "Android"), ("", "Tower defense")],
-    "Lane defense where a samurai holds the gate while yokai press the line.",
+    "Tire Empire Idle Factory",
+    "/assets/projects/tire-empire.png",
+    [("ship", "Preparing for App Store"), ("", "iOS")],
+    "An idle tire factory. Build the plant, keep the line moving, and grow the empire.",
     """
-        <p>Samurai vs Yoikai is our lane-defense game. You are the last blade at the gate. Waves come down the path. You spend gold and XP to stay standing. The fantasy is simple: one fighter, many demons, a night that should not end on wave three.</p>
-        <h2>What we are tuning</h2>
-        <p>Readable silhouettes, a shop that does not stall the next wave, and a difficulty curve that teaches before it punishes.</p>
+        <p>Tire Empire Idle Factory is our factory tycoon: you run a tire plant, buy machines, stack rubber, and try not to stall the line. The loop is idle on purpose — leave, come back, the plant should have moved.</p>
+        <p>The iOS 1.0 build is in App Store Connect, preparing for submission.</p>
     """,
 )
 
 project_page(
-    "samurun",
-    "SamuRun",
-    "/assets/projects/sr.png",
-    [("dev", "In development"), ("", "iOS"), ("", "Android"), ("", "Endless runner")],
-    "A samurai runner inspired by endless arcade classics — run, jump, slide, and die with no delay.",
+    "sudoku-ink",
+    "Sudoku Ink",
+    "/assets/projects/sudoku-ink.svg",
+    [("review", "Waiting for review"), ("", "iOS"), ("", "Puzzle")],
+    "Classic 9×9 sudoku with ink-dark grids. Pencil marks, one tap, no clutter.",
     """
-        <p>SamuRun is the sister to Block Runner X, with a different body and a different fantasy. You are a samurai in an endless city of obstacles. The death state has to fire on the first frame. The restart has to be instant. If the fall feels late, the run is already broken.</p>
-        <h2>From the current build</h2>
-        <p>We integrated a bow-combat animation set and a custom Animator trigger so a hit becomes a fall with zero wait. UI packs are going in next: pause menus that still animate on unscaled time, then a Game Over screen that is worth looking at while you tap retry.</p>
-        <p>SamuRun is in development for iOS and Android.</p>
+        <p>Sudoku Ink is a straight puzzle. A dark board, bright ink, and a grid you can read on a phone in one glance. Notes stay thin. Mistakes are yours to keep or undo.</p>
+        <h2>Why another sudoku</h2>
+        <p>We wanted one that feels like paper without the smudge. No cartoon coach. No daily nag. Just a board, a timer if you want it, and the next puzzle.</p>
+        <p>iOS 1.0 is waiting for App Store review.</p>
     """,
+)
+
+project_page(
+    "tucson-appliance",
+    "Tucson Appliance Repair",
+    "/assets/projects/tucson-appliance.png",
+    [("live", "Ready for distribution"), ("", "iOS"), ("", "App")],
+    "Book a washer, fridge, or oven repair in Tucson. Track the job from quote to fixed.",
+    """
+        <p>Tucson Appliance Repair is the shop app for people in Tucson who need a machine working again. Pick the appliance, drop a ZIP we serve, send photos, and follow the job.</p>
+        <h2>What it does</h2>
+        <ul>
+          <li>Request a diagnostic or a repair</li>
+          <li>See quotes and status without a phone tag</li>
+          <li>Keep the job history on the phone</li>
+        </ul>
+        <p>Version 1.0.0 is ready for distribution.</p>
+    """,
+    category="BusinessApplication",
+)
+
+project_page(
+    "ownerlot",
+    "OwnerLot",
+    "/assets/projects/ownerlot.svg",
+    [("review", "Waiting for review"), ("", "iOS"), ("", "App")],
+    "A marketplace for private car owners. List a vehicle, talk to buyers, keep the deal on the lot.",
+    """
+        <p>OwnerLot is for people selling their own car. Photos, VIN, and the listing live on the OwnerLot account. Buyers message in the app. Saved cars sit in one list.</p>
+        <h2>On the lot</h2>
+        <ul>
+          <li>List a car with photos and VIN</li>
+          <li>Chat with a buyer without handing out a personal number first</li>
+          <li>Save listings and come back</li>
+        </ul>
+        <p>iOS 1.0 is waiting for App Store review.</p>
+    """,
+    category="LifestyleApplication",
+)
+
+project_page(
+    "outflow",
+    "Outflow: Subscription Tracker",
+    "/assets/projects/outflow.png",
+    [("review", "Waiting for review"), ("", "iOS"), ("", "App")],
+    "Add rent, Netflix, and the gym once. Outflow shows the monthly floor you cannot spend twice.",
+    """
+        <p>Outflow is a subscription tracker. Recurring bills go in. The home screen shows what leaves this month and this year. Three items stay free. The fourth opens Outflow Pro — a one-time unlock, with restore.</p>
+        <h2>The point</h2>
+        <p>People forget the small ones. Outflow makes the floor visible before payday, not after the statement.</p>
+        <p>iOS 1.0 is waiting for App Store review.</p>
+    """,
+    category="FinanceApplication",
+)
+
+project_page(
+    "invoice-sender",
+    "Invoice Sender",
+    "/assets/projects/invoice-sender.svg",
+    [("review", "Waiting for review"), ("", "iOS"), ("", "App")],
+    "Write an invoice, send it, get paid. Built for freelancers who want one screen, not a suite.",
+    """
+        <p>Invoice Sender is a small invoicing app. Create a document, add lines, send it. The list of invoices stays on the device. No extra tabs if you do not need them.</p>
+        <p>iOS 1.0 is waiting for App Store review.</p>
+    """,
+    category="BusinessApplication",
 )
 
 # --- About ---
@@ -516,7 +545,7 @@ page(
       <div class="container">
         <p class="breadcrumbs"><a href="/">Home</a> / About</p>
         <h1>A small studio that still ships.</h1>
-        <p class="lead">Three people in Ukraine. We make the games we want to play and the tools we wish existed. Power cuts are real. Deadlines still move.</p>
+        <p class="lead">Three people in Ukraine. Nine titles in App Store Connect this year — idle factories, cozy puzzles, and tools for rentals, cars, invoices, and a Tucson shop.</p>
       </div>
     </section>
     <section>
@@ -622,7 +651,7 @@ page(
       <div class="container">
         <p class="breadcrumbs"><a href="/">Home</a> / Contact</p>
         <h1>Contact</h1>
-        <p class="lead">Press, players, sponsors, and store review teams — one inbox.</p>
+        <p class="lead">Press, players, and store review teams — one inbox.</p>
       </div>
     </section>
     <section>
@@ -642,9 +671,6 @@ page(
             <a class="support-link" href="https://discord.gg/GKa2yTp5jG" target="_blank" rel="noopener noreferrer">Discord</a>
             <a class="support-link" href="https://www.reddit.com/user/sttatrek/" target="_blank" rel="noopener noreferrer">Reddit</a>
             <a class="support-link" href="https://www.linkedin.com/groups/18048051/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="support-link" href="https://www.patreon.com/c/Hukinteractive" target="_blank" rel="noopener noreferrer">Patreon</a>
-            <a class="support-link" href="https://ko-fi.com/hukinteractive" target="_blank" rel="noopener noreferrer">Ko-fi</a>
-            <a class="support-link" href="{KS}" target="_blank" rel="noopener noreferrer">Kickstarter</a>
           </div>
         </div>
       </div>
@@ -682,7 +708,7 @@ page(
         <p>This site uses Google AdSense. Google and its partners may use cookies and similar technologies to show ads, including ads based on your visits to this and other sites. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and learn more at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google advertising policies</a>.</p>
         <p>Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
         <h2>4. Payments</h2>
-        <p>Website and sponsor payments go through Stripe, Patreon, or Ko-fi. App purchases go through the App Store or Google Play. We do not process raw card data.</p>
+        <p>App purchases go through the App Store or Google Play. We do not process raw card data.</p>
         <h2>5. Third-party services</h2>
         <p>We may use Stripe, Apple, Google (Play, AdSense, AdMob, analytics), Cloudflare, and social platforms linked from this site. Each has its own policy.</p>
         <h2>6. Data protection</h2>
@@ -706,7 +732,7 @@ page(
         <p class="blog-meta">Effective August 16, 2026</p>
         <p>By using hukinteractive.io you agree to these terms.</p>
         <h2>1. Services</h2>
-        <p>Huk Interactive is an independent studio. We provide information about our games and apps, early access builds, digital content, and supporter tiers.</p>
+        <p>Huk Interactive is an independent studio. We provide information about our games and apps, early access builds, and digital content.</p>
         <h2>2. Digital products</h2>
         <p>Products sold here or through storefronts are digital. Nothing physical is shipped.</p>
         <h2>3. Intellectual property</h2>
@@ -728,7 +754,7 @@ page(
 page(
     "/refund/",
     "Refund Policy — Huk Interactive",
-    "Refund policy for Huk Interactive digital goods and supporter purchases.",
+    "Refund policy for Huk Interactive digital goods.",
     f"""
     <section class="page-hero">
       <div class="container prose">
@@ -840,12 +866,14 @@ urls = [
     "/",
     "/projects/",
     "/projects/tire-empire/",
-    "/projects/block-runner-x/",
     "/projects/till/",
     "/projects/nook-sort/",
+    "/projects/sudoku-ink/",
     "/projects/smartbnb/",
-    "/projects/samurai-vs-yoikai/",
-    "/projects/samurun/",
+    "/projects/tucson-appliance/",
+    "/projects/ownerlot/",
+    "/projects/outflow/",
+    "/projects/invoice-sender/",
     "/about/",
     "/blog/",
     "/blog/fantasy-ui-integration/",

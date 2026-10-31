@@ -8,5 +8,11 @@
 /blog /blog/ 301
 /devblog /blog/ 301
 /devblog/ /blog/ 301
-/sponsors /#sponsors 302
-/support /#support 302
+/sponsors / 301
+/support / 301
+/projects/block-runner-x /projects/ 301
+/projects/block-runner-x/ /projects/ 301
+/projects/samurai-vs-yoikai /projects/ 301
+/projects/samurai-vs-yoikai/ /projects/ 301
+/projects/samurun /projects/ 301
+/projects/samurun/ /projects/ 301

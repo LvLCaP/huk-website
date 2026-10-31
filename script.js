@@ -22,3 +22,28 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+
+document.querySelectorAll("[data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const kind = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((item) => {
+      item.classList.toggle("is-active", item === btn);
+    });
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.hidden = kind !== "all" && card.dataset.kind !== kind;
+    });
+  });
+});
+
+document.querySelectorAll("[data-count]").forEach((el) => {
+  const end = Number(el.dataset.count);
+  if (!Number.isFinite(end)) return;
+  let frame = 0;
+  const ticks = 20;
+  const step = () => {
+    frame += 1;
+    el.textContent = String(Math.round((end * frame) / ticks));
+    if (frame < ticks) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
