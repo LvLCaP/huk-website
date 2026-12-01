@@ -25,4 +25,6 @@
   <url><loc>https://hukinteractive.io/neatproof/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://hukinteractive.io/neatproof/privacy/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://hukinteractive.io/neatproof/terms/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://hukinteractive.io/synapse/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://hukinteractive.io/synapse/privacy/</loc><changefreq>weekly</changefreq></url>
 </urlset>
