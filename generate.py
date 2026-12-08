@@ -6,7 +6,7 @@ ROOT = Path(__file__).parent
 SITE = "https://hukinteractive.io"
 PUB = "ca-pub-5303891145826475"
 EMAIL = "gubin2423@gmail.com"
-SMARTBNB_IOS = "https://apps.apple.com/us/app/smartbnb/id6792449886"
+SMARTBNB_IOS = "https://apps.apple.com/us/app/id6792449886"  # CrewTurn (formerly SmartBNB)
 
 NAV = [
     ("/", "Home", "home"),
@@ -183,7 +183,7 @@ PROJECTS = [
     ("/projects/sudoku-ink/", "/assets/projects/sudoku-ink.svg", "Sudoku Ink",
      "Classic 9×9 sudoku with ink-dark grids and a clean one-thumb flow.",
      [("review", "Waiting for review"), ("", "iOS")], "game"),
-    ("/projects/smartbnb/", "/assets/projects/smartbnb.png", "SmartBNB",
+    ("/projects/crewturn/", "/assets/projects/smartbnb.png", "CrewTurn",
      "Operations hub for rental property teams. Live on the App Store.",
      [("live", "Live"), ("", "iOS", SMARTBNB_IOS)], "app"),
     ("/projects/tucson-appliance/", "/assets/projects/tucson-appliance.png", "Tucson Appliance Repair",
@@ -222,12 +222,12 @@ def software_ld(name, desc, url, app_id=None, category="Game"):
 page(
     "/",
     "Huk Interactive — Game and App Studio",
-    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Sudoku Ink, SmartBNB, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Sudoku Ink</span><span>SmartBNB</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Sudoku Ink</span><span>SmartBNB</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
       </div>
     </div>
     <section class="hero" id="home">
@@ -320,7 +320,7 @@ page(
 page(
     "/projects/",
     "Projects — Huk Interactive",
-    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Sudoku Ink, SmartBNB, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <section class="page-hero">
       <div class="container">
@@ -419,24 +419,25 @@ project_page(
 )
 
 project_page(
-    "smartbnb",
-    "SmartBNB",
+    "crewturn",
+    "CrewTurn",
     "/assets/projects/smartbnb.png",
-    [("live", "Ready for distribution"), ("", "iOS", SMARTBNB_IOS), ("", "App")],
-    "An operations hub for rental property teams — owners, managers, staff, and tenants in one workspace.",
+    [("live", "Live on the App Store"), ("", "iOS", SMARTBNB_IOS), ("", "App")],
+    "Rental turnovers, cleaners and repairs in one app — for hosts who run several homes with a crew. Formerly SmartBNB.",
     """
-        <p>SmartBNB is not a game. It is the app for people who run short-term and long-term rentals and are tired of chats, notes, and spreadsheets that do not talk to each other. It is live on the App Store for iOS.</p>
+        <p>CrewTurn (formerly SmartBNB) is not a game. It is the app for people who run short-term and long-term rentals with cleaners and handymen and are tired of chats, notes, and spreadsheets that do not talk to each other. It is live on the App Store for iPhone and iPad.</p>
         <h2>Who it is for</h2>
         <ul>
-          <li><strong>Owners</strong> see income, expenses, occupancy, and what needs a decision.</li>
-          <li><strong>Managers</strong> assign turnovers, cleans, and repairs, then review the work.</li>
-          <li><strong>Staff</strong> get a task with access codes, a checklist, and photo handoff.</li>
-          <li><strong>Tenants</strong> can report a problem without joining the staff chaos.</li>
+          <li><strong>Owners</strong> see income, expenses, profit per home and what needs a decision.</li>
+          <li><strong>Managers</strong> assign turnovers, cleans and repairs, then review the work.</li>
+          <li><strong>Cleaners and handymen</strong> claim a job in one tap and get access codes, a checklist and photo handoff.</li>
+          <li><strong>Tenants</strong> report a problem with photos for free.</li>
         </ul>
         <h2>What is in the product</h2>
-        <p>Role-specific dashboards. Properties with occupied and vacant status. Tasks with triage colors. A three-step clean protocol (photos before, inventory and lock PIN, photos after). Team chats by property. Custom roles so a bookkeeper does not get the same buttons as a handyman. Voice capture for a quick task. Offline-friendly workspace sync.</p>
+        <p>A cleaning task before every checkout. Before and after photos, damage reports and supply checks. Lock, gate and lockbox codes with a route. Repair quotes approved before work starts. Team chats that translate each message. Custom roles and a 6-letter invite code. Interface in 17 languages, including Spanish.</p>
         <h2>Pricing</h2>
-        <p>A 30-day trial for the working roles, then a low monthly subscription. Tenants stay free. iOS is native SwiftUI. Version 2.0.8 is ready for distribution.</p>
+        <p>The first month is free through Apple, then $4 per month. Tenants stay free.</p>
+        <p><a href="https://crewturn.hukinteractive.com/">Visit the CrewTurn website</a> · <a href="https://crewturn.hukinteractive.com/support/">Support</a> · <a href="https://crewturn.hukinteractive.com/privacy/">Privacy</a></p>
     """,
     app_id="6792449886",
     category="BusinessApplication",
@@ -869,7 +870,7 @@ urls = [
     "/projects/till/",
     "/projects/nook-sort/",
     "/projects/sudoku-ink/",
-    "/projects/smartbnb/",
+    "/projects/crewturn/",
     "/projects/tucson-appliance/",
     "/projects/ownerlot/",
     "/projects/outflow/",
