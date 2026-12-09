@@ -8,6 +8,16 @@ const SERVE_ON_OLD_HOST = new Set(["/ads.txt", "/app-ads.txt"]);
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  // www.hukinteractive.com is attached to this Pages project only to redirect to the apex.
+  if (url.hostname === "www." + NEW_HOST) {
+    url.protocol = "https:";
+    url.hostname = NEW_HOST;
+    url.port = "";
+    return new Response(null, {
+      status: 301,
+      headers: { Location: url.toString(), "Cache-Control": "public, max-age=3600" },
+    });
+  }
   if (OLD_HOSTS.has(url.hostname) && !SERVE_ON_OLD_HOST.has(url.pathname)) {
     url.protocol = "https:";
     url.hostname = NEW_HOST;
