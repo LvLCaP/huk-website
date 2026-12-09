@@ -28,6 +28,7 @@ document.querySelectorAll("[data-filter]").forEach((btn) => {
     const kind = btn.dataset.filter;
     document.querySelectorAll("[data-filter]").forEach((item) => {
       item.classList.toggle("is-active", item === btn);
+      item.setAttribute("aria-pressed", String(item === btn));
     });
     document.querySelectorAll(".project-card").forEach((card) => {
       card.hidden = kind !== "all" && card.dataset.kind !== kind;
@@ -35,7 +36,11 @@ document.querySelectorAll("[data-filter]").forEach((btn) => {
   });
 });
 
+// Count-up only when the visitor has not asked for reduced motion; the final number is already in the HTML.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 document.querySelectorAll("[data-count]").forEach((el) => {
+  if (reduceMotion) return;
   const end = Number(el.dataset.count);
   if (!Number.isFinite(end)) return;
   let frame = 0;

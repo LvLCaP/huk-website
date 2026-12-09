@@ -60,8 +60,8 @@ def page(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20260908b" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/styles.css?v=20261209" />
+  <script src="/consent.js?v=20261209"></script>
   <script type="application/ld+json">
   [{{
     "@context": "https://schema.org",
@@ -88,6 +88,7 @@ def page(
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="bg" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
@@ -98,7 +99,7 @@ def page(
       </div>
     </div>
   </header>
-  <main>
+  <main id="main" tabindex="-1">
 {body}
   </main>
   <footer class="footer">
@@ -107,6 +108,7 @@ def page(
         <div>
           <strong>Huk Interactive</strong>
           <p>Independent game and app studio in Ukraine. We ship mobile games, tools, and live experiments.</p>
+          <p>Location: Ukraine · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         </div>
         <div class="footer-links">
           <a href="/projects/">Projects</a>
@@ -118,13 +120,14 @@ def page(
           <a href="/privacy/">Privacy Policy</a>
           <a href="/terms/">Terms of Service</a>
           <a href="/refund/">Refund Policy</a>
+          <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
           <a href="/ads.txt">ads.txt</a>
         </div>
       </div>
       <p class="legal">© 2026 Huk Interactive. All rights reserved.</p>
     </div>
   </footer>
-  <script src="/script.js?v=20260908"></script>
+  <script src="/script.js?v=20261209"></script>
 </body>
 </html>
 """
@@ -246,7 +249,7 @@ page(
             <div><strong>2026</strong>shipping year</div>
           </div>
         </div>
-        <div class="hero-mosaic" aria-hidden="true">
+        <div class="hero-mosaic">
           <a class="mosaic-card is-hot" href="/projects/tire-empire/"><img src="/assets/projects/tire-empire.png" alt="" /><span>Tire Empire</span></a>
           <a class="mosaic-card" href="/projects/till/"><img src="/assets/projects/till.png" alt="" /><span>Till</span></a>
           <a class="mosaic-card" href="/projects/nook-sort/"><img src="/assets/projects/nook.png" alt="" /><span>Nook Sort</span></a>
@@ -327,10 +330,10 @@ page(
         <p class="breadcrumbs"><a href="/">Home</a> / Projects</p>
         <h1>The board</h1>
         <p class="lead">Everything in App Store Connect right now — games you can play in a minute, and tools that keep a business moving.</p>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects">
-          <button type="button" class="filter-chip is-active" data-filter="all">All 9</button>
-          <button type="button" class="filter-chip" data-filter="game">Games</button>
-          <button type="button" class="filter-chip" data-filter="app">Apps</button>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All 9</button>
+          <button type="button" class="filter-chip" data-filter="game" aria-pressed="false">Games</button>
+          <button type="button" class="filter-chip" data-filter="app" aria-pressed="false">Apps</button>
         </div>
       </div>
     </section>
@@ -394,7 +397,7 @@ project_page(
         <p>Each shift is short on purpose. Thirty seconds is enough to feel clever and not enough to get comfortable. Daily modifiers change the rush: Black Friday, coin hops, big spenders, happy hour. Play once a day if you want the streak. Bank tips for longer shifts, more patience, and hotter combos.</p>
         <h2>Monetization we actually designed</h2>
         <p>A short ad can keep the shop open for ten more seconds or double the tips. No Ads and a starter pack are one-time purchases. There is no account. Progress stays on the iPhone. Apple handles every purchase.</p>
-        <p>Till 1.2.0 is ready for distribution on the App Store.</p>
+        <p>Till is live on the App Store.</p>
     """,
     app_id="6801702190",
     extra_links=f'<a class="btn btn-primary" href="{TILL_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
@@ -412,7 +415,7 @@ project_page(
         <p>A full matching shelf is the win condition for that row. An empty shelf is a workbench — park a book there when the move is stuck, then place it when a color opens. Campaign shelves get tighter as you go. Today’s nook is a fresh layout each day if you want a streak without a campaign grind.</p>
         <h2>Help without spoiling the think</h2>
         <p>Undo, a hint, or one extra empty shelf can unstick a board. Those can come from a short ad or from coins. No Ads and a starter pack are optional. No login. Progress stays on the device.</p>
-        <p>Nook Sort 1.0.9 is ready for distribution on the App Store.</p>
+        <p>Nook Sort is live on the App Store.</p>
     """,
     app_id="6801847990",
     extra_links=f'<a class="btn btn-primary" href="{NOOK_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
@@ -646,7 +649,7 @@ blog_page(
 page(
     "/contact/",
     "Contact Huk Interactive",
-    "Email Huk Interactive at gubin2423@gmail.com. Response time 24–48 hours. Studio based in Ukraine.",
+    "Email Huk Interactive at gubin2423@gmail.com. We usually reply within 24–48 hours. Studio based in Ukraine.",
     f"""
     <section class="page-hero">
       <div class="container">
@@ -659,9 +662,10 @@ page(
       <div class="container split">
         <div class="policy-card">
           <p><strong>Email</strong><br /><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-          <p><strong>Response time</strong><br />24–48 hours.</p>
+          <p><strong>Response time</strong><br />Usually within 24–48 hours. Data access and deletion requests: within 30 days.</p>
           <p><strong>Payments</strong><br />Include the email you used to pay and the transaction ID if you have one.</p>
-          <p><strong>Business</strong><br />Huk Interactive · Digital game and app studio · Ukraine</p>
+          <p><strong>Business</strong><br />Huk Interactive · Digital game and app studio</p>
+          <p><strong>Location</strong><br />Ukraine</p>
         </div>
         <div>
           <h2>Social</h2>
@@ -684,38 +688,76 @@ page(
 page(
     "/privacy/",
     "Privacy Policy — Huk Interactive",
-    "Privacy policy for hukinteractive.com and Huk Interactive digital products, including analytics and Google AdSense.",
+    "Privacy policy for hukinteractive.com and Huk Interactive games and apps: what we collect, Google AdSense after consent, cookies, subprocessors, retention and your rights.",
     f"""
     <section class="page-hero">
       <div class="container prose">
         <p class="breadcrumbs"><a href="/">Home</a> / Privacy Policy</p>
         <h1>Privacy Policy</h1>
-        <p class="blog-meta">Effective August 16, 2026</p>
-        <p>Huk Interactive (“we”, “our”, “us”) operates hukinteractive.com and publishes digital games and apps. This policy explains what we collect on the website and how ads work.</p>
-        <h2>1. Information we collect</h2>
+        <p class="blog-meta">Effective December 9, 2026 · Previous version: August 16, 2026</p>
+        <p>Huk Interactive (“we”, “our”, “us”) is an independent studio in Ukraine. We operate hukinteractive.com and publish digital games and apps. This policy explains what we collect on the website and in our games and apps, why, who helps us, how long we keep it, and how to reach us about your data.</p>
+
+        <h2>1. Information we collect and why</h2>
         <ul>
-          <li>Name and email if you write to us</li>
-          <li>Payment details handled by Stripe, Apple, or Google — we do not store card numbers</li>
-          <li>Standard analytics (pages viewed, device type, referrer)</li>
-          <li>Advertising cookies and identifiers when Google AdSense serves ads on this site</li>
+          <li><strong>Email you send us.</strong> If you write to us, we get your email address, your name if you include it, and whatever you put in the message. We use it only to answer you and, for purchases, to sort out the payment you ask about.</li>
+          <li><strong>Nothing else from the website itself.</strong> The site has no forms, no accounts, and no analytics of our own. We do not use tracking pixels.</li>
+          <li><strong>Hosting logs.</strong> The site is hosted on Cloudflare. Like any web host, Cloudflare processes technical request data (IP address, browser and device information, the page requested, time) to deliver the page and protect the site from abuse.</li>
+          <li><strong>Fonts.</strong> Pages load the Inter and Oxanium fonts from Google Fonts. Your browser requests them from Google, so Google receives your IP address and browser information for that request.</li>
+          <li><strong>Ads, only if you accept.</strong> If you press “Accept” in the cookie banner, Google AdSense loads and may use cookies and similar identifiers to show and measure ads, including personalised ads. If you press “Reject” or make no choice, AdSense is not loaded at all.</li>
+          <li><strong>Payments.</strong> Purchases in our apps go through the Apple App Store or Google Play. If we ever sell anything directly, the payment is handled by Stripe. We never see or store full card numbers.</li>
         </ul>
-        <h2>2. How we use it</h2>
+
+        <h2 id="cookies">2. Cookies and your consent choice</h2>
+        <p>On your first visit we show a short banner with two equal buttons: “Accept” and “Reject”. Until you choose, nothing from Google ads loads, and Google’s consent signals (Consent Mode) are set to “denied”.</p>
         <ul>
-          <li>Answer mail and deliver digital products or early access</li>
-          <li>Improve games, apps, and this website</li>
-          <li>Show ads and measure whether they loaded</li>
+          <li><strong>Accept:</strong> Google AdSense loads. Google and its partners may set cookies (for example <code>__gads</code> and <code>__gpi</code>) and use them to show ads based on your visits to this and other sites.</li>
+          <li><strong>Reject:</strong> AdSense is not loaded and no advertising cookies are set by this site.</li>
         </ul>
-        <h2>3. Advertising (Google AdSense)</h2>
-        <p>This site uses Google AdSense. Google and its partners may use cookies and similar technologies to show ads, including ads based on your visits to this and other sites. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and learn more at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google advertising policies</a>.</p>
-        <p>Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
-        <h2>4. Payments</h2>
-        <p>App purchases go through the App Store or Google Play. We do not process raw card data.</p>
-        <h2>5. Third-party services</h2>
-        <p>We may use Stripe, Apple, Google (Play, AdSense, AdMob, analytics), Cloudflare, and social platforms linked from this site. Each has its own policy.</p>
-        <h2>6. Data protection</h2>
-        <p>We take reasonable measures to protect information. No method of transmission is perfect.</p>
-        <h2>7. Contact</h2>
-        <p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <p>We store your choice in your browser’s local storage under the name <code>huk-consent-v1</code>. It is not a cookie and is not sent to us. You can change your mind at any time: click <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a> (also at the bottom of every page) and pick again. If you switch from Accept to Reject, we remove the AdSense cookies this site can reach and reload the page without ads. You can also clear site data in your browser.</p>
+        <p>For Google’s own controls, see <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies in advertising</a>. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
+
+        <h2>3. Our games and apps</h2>
+        <p>Most of our apps have no account and keep progress on your device. Some games, such as Till: Make Change and Nook Sort, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. CrewTurn’s policy is at <a href="https://crewturn.hukinteractive.com/privacy/">crewturn.hukinteractive.com/privacy</a>. Each App Store listing also shows the app’s privacy details.</p>
+
+        <h2>4. Who processes data for us (subprocessors)</h2>
+        <ul>
+          <li><strong>Cloudflare, Inc.</strong> — website hosting, content delivery and security.</li>
+          <li><strong>Google LLC / Google Ireland Ltd.</strong> — Google AdSense ads on this website (only after you accept), Google Fonts, Google AdMob ads in some of our apps, and Gmail for our inbox.</li>
+          <li><strong>Apple Inc.</strong> — App Store distribution and in-app purchases; iCloud Mail for some app support addresses.</li>
+          <li><strong>Google Play</strong> — distribution and purchases for any Android release.</li>
+          <li><strong>Stripe, Inc.</strong> — payment processing, only if we sell something directly.</li>
+        </ul>
+        <p>Links to social networks (YouTube, Instagram, X, Discord, Reddit, LinkedIn) open those services, which have their own policies. We do not embed their trackers on this site.</p>
+
+        <h2>5. How long we keep data</h2>
+        <ul>
+          <li><strong>Emails:</strong> kept while the conversation is active and deleted within 24 months after the last message, unless we must keep a payment record longer by law.</li>
+          <li><strong>Hosting logs:</strong> kept by Cloudflare according to Cloudflare’s own retention periods. We do not export or store them.</li>
+          <li><strong>Analytics:</strong> we run none, so there is nothing to keep.</li>
+          <li><strong>Your consent choice:</strong> stays in your browser until you change it or clear site data.</li>
+          <li><strong>Advertising data:</strong> kept by Google under Google’s policies.</li>
+        </ul>
+
+        <h2>6. Your rights: access and deletion</h2>
+        <p>You can ask what data we hold about you, ask for a copy, ask us to correct it, or ask us to delete it. Email us at the address on the <a href="/contact/">Contact page</a> (<a href="mailto:{EMAIL}">{EMAIL}</a>). We answer within 30 days. We may ask you to write from the same email address so we know the request is yours. Depending on where you live, you may also complain to your local data protection authority.</p>
+
+        <h2>7. No AI training on your data</h2>
+        <p>We do not use your personal data, your messages to us, or your app content to train artificial intelligence models, and we do not let others do so on our behalf.</p>
+
+        <h2>8. Children</h2>
+        <p>This website is not directed to children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has sent us personal information, write to us and we will delete it.</p>
+
+        <h2>9. We do not sell your data</h2>
+        <p>We do not sell personal information. Ads are shown only after consent, as described above.</p>
+
+        <h2>10. Data protection</h2>
+        <p>The site is served only over HTTPS with modern security headers. We take reasonable measures to protect information. No method of transmission or storage is perfect.</p>
+
+        <h2>11. Changes to this policy</h2>
+        <p>When we change this policy, we publish the new version on this page and update the effective date at the top. Earlier versions are available on request.</p>
+
+        <h2>12. Contact</h2>
+        <p>Huk Interactive, Ukraine. Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>
     </section>
     """,
@@ -730,7 +772,7 @@ page(
       <div class="container prose">
         <p class="breadcrumbs"><a href="/">Home</a> / Terms of Service</p>
         <h1>Terms of Service</h1>
-        <p class="blog-meta">Effective August 16, 2026</p>
+        <p class="blog-meta">Effective December 9, 2026 · Previous version: August 16, 2026</p>
         <p>By using hukinteractive.com you agree to these terms.</p>
         <h2>1. Services</h2>
         <p>Huk Interactive is an independent studio. We provide information about our games and apps, early access builds, and digital content.</p>
@@ -741,10 +783,12 @@ page(
         <h2>4. Early access</h2>
         <p>Early builds can be unfinished or buggy. That is the point of early access.</p>
         <h2>5. Ads</h2>
-        <p>The website may show third-party ads. Ads in our mobile games are covered by each app’s store listing and privacy details.</p>
-        <h2>6. Liability</h2>
+        <p>The website may show third-party ads from Google AdSense, but only if you accept them in the cookie banner. You can change that choice with “Cookie settings” at the bottom of every page. Ads in our mobile games are covered by each app’s store listing and privacy details. See the <a href="/privacy/">Privacy Policy</a>.</p>
+        <h2>6. Age</h2>
+        <p>This website is not directed to children under 13.</p>
+        <h2>7. Liability</h2>
         <p>We are not responsible for outages or issues outside our control, including hosting and storefronts.</p>
-        <h2>7. Changes</h2>
+        <h2>8. Changes</h2>
         <p>We may update these terms. The date at the top is the current version.</p>
         <p>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>

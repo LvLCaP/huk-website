@@ -5,3 +5,10 @@ h1{font-size:30px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 8px;color:#7cf8
 .sub{color:#8f9bc4;margin:0 0 28px}a{color:#7cf8ff}
 li{margin:4px 0}code{font-family:ui-monospace,Menlo,monospace;color:#ff8be3}
 .logo{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#4ff3ff}
+.skip-link{position:absolute;left:12px;top:-100px;z-index:100;padding:10px 16px;border-radius:10px;background:#dfe7ff;color:#070a1c;font-weight:700}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd166;outline-offset:3px;border-radius:4px}
+.site-footer{max-width:720px;margin:0 auto;padding:24px 22px 48px;border-top:1px solid #2a3157;color:#8f9bc4;font-size:14px}
+.site-footer p{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
