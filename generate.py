@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Optional
 
 ROOT = Path(__file__).parent
-SITE = "https://hukinteractive.io"
+SITE = "https://hukinteractive.com"
 PUB = "ca-pub-5303891145826475"
 EMAIL = "gubin2423@gmail.com"
 SMARTBNB_IOS = "https://apps.apple.com/us/app/id6792449886"  # CrewTurn (formerly SmartBNB)
@@ -684,14 +684,14 @@ page(
 page(
     "/privacy/",
     "Privacy Policy — Huk Interactive",
-    "Privacy policy for hukinteractive.io and Huk Interactive digital products, including analytics and Google AdSense.",
+    "Privacy policy for hukinteractive.com and Huk Interactive digital products, including analytics and Google AdSense.",
     f"""
     <section class="page-hero">
       <div class="container prose">
         <p class="breadcrumbs"><a href="/">Home</a> / Privacy Policy</p>
         <h1>Privacy Policy</h1>
         <p class="blog-meta">Effective August 16, 2026</p>
-        <p>Huk Interactive (“we”, “our”, “us”) operates hukinteractive.io and publishes digital games and apps. This policy explains what we collect on the website and how ads work.</p>
+        <p>Huk Interactive (“we”, “our”, “us”) operates hukinteractive.com and publishes digital games and apps. This policy explains what we collect on the website and how ads work.</p>
         <h2>1. Information we collect</h2>
         <ul>
           <li>Name and email if you write to us</li>
@@ -731,7 +731,7 @@ page(
         <p class="breadcrumbs"><a href="/">Home</a> / Terms of Service</p>
         <h1>Terms of Service</h1>
         <p class="blog-meta">Effective August 16, 2026</p>
-        <p>By using hukinteractive.io you agree to these terms.</p>
+        <p>By using hukinteractive.com you agree to these terms.</p>
         <h2>1. Services</h2>
         <p>Huk Interactive is an independent studio. We provide information about our games and apps, early access builds, and digital content.</p>
         <h2>2. Digital products</h2>
@@ -848,7 +848,7 @@ page(
 page(
     "/404.html",
     "Page not found — Huk Interactive",
-    "That page is not on hukinteractive.io.",
+    "That page is not on hukinteractive.com.",
     """
     <section class="page-hero">
       <div class="container">
@@ -890,6 +890,15 @@ urls = [
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sitemap.append(f"  <url><loc>{SITE}{u}</loc><changefreq>weekly</changefreq></url>")
+# Hand-written app pages (not generated here) that must stay in the sitemap.
+for u, freq in [
+    ("/neatproof/", "monthly"),
+    ("/neatproof/privacy/", "monthly"),
+    ("/neatproof/terms/", "monthly"),
+    ("/synapse/", "weekly"),
+    ("/synapse/privacy/", "weekly"),
+]:
+    sitemap.append(f"  <url><loc>{SITE}{u}</loc><changefreq>{freq}</changefreq></url>")
 sitemap.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
 print("wrote sitemap.xml")
