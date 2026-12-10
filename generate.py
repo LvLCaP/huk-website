@@ -174,6 +174,9 @@ TILL_IOS = "https://apps.apple.com/us/app/id6801702190"
 NOOK_IOS = "https://apps.apple.com/us/app/id6801847990"
 
 PROJECTS = [
+    ("/projects/print-empire/", "/assets/projects/print-empire.png", "Print Empire: 3D Print Tycoon",
+     "First-person 3D printing business sim. From an abandoned flat to your own factory.",
+     [("review", "Coming to the Mac App Store"), ("", "macOS")], "game"),
     ("/projects/tire-empire/", "/assets/projects/tire-empire.png", "Tire Empire Idle Factory",
      "Idle tire plant. Build the line, stack the rubber, grow the factory.",
      [("ship", "Preparing for App Store"), ("", "iOS")], "game"),
@@ -204,13 +207,13 @@ PROJECTS = [
 ]
 
 
-def software_ld(name, desc, url, app_id=None, category="Game"):
+def software_ld(name, desc, url, app_id=None, category="Game", os_name="iOS"):
     data = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": name,
         "applicationCategory": category,
-        "operatingSystem": "iOS",
+        "operatingSystem": os_name,
         "description": desc,
         "url": url,
         "author": {"@type": "Organization", "name": "Huk Interactive"},
@@ -349,10 +352,10 @@ page(
 )
 
 
-def project_page(slug, name, img, status_pills, lead, body, app_id=None, category="GameApplication", extra_links=""):
+def project_page(slug, name, img, status_pills, lead, body, app_id=None, category="GameApplication", extra_links="", os_name="iOS"):
     pills = render_pills(status_pills)
     url = f"{SITE}/projects/{slug}/"
-    ld = software_ld(name, lead, url, app_id, category)
+    ld = software_ld(name, lead, url, app_id, category, os_name)
     page(
         f"/projects/{slug}/",
         f"{name} — Huk Interactive",
@@ -445,6 +448,68 @@ project_page(
     app_id="6792449886",
     category="BusinessApplication",
     extra_links=f'<a class="btn btn-primary" href="{SMARTBNB_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
+)
+
+PE_FAQ = f"""
+        <h2>Free to try, one purchase for the full game</h2>
+        <p>Print Empire is free to download on the Mac App Store. The free part is the abandoned flat and the renovated flat, with every printer, model, order and hire available there. A single in-app purchase, <b>Full Game ($2.99 in the US; local prices vary)</b>, unlocks the house with garage, the office, the storefront, the factory and the final $2,500,000 goal. It is a one-time purchase: no subscription, no ads.</p>
+        <h2>Support</h2>
+        <h3>I bought the full game. How do I get it on another Mac or after reinstalling?</h3>
+        <p>Open the game and press <b>Restore Purchases</b> in the main menu, in Settings, or in the Full Game window. Use the same Apple Account you bought it with.</p>
+        <h3>Where are my saves?</h3>
+        <p>On your Mac only, inside the app's own sandbox folder. There are three save slots plus autosave. Deleting the app deletes the saves.</p>
+        <h3>Controls</h3>
+        <p>WASD walk · Shift run · Ctrl crouch · E or left click interact (hold to pack or clean) · Q put an item back · Tab computer · M top-down manager view · P pause · 1/2/3 time speed · F1 help · Esc menu.</p>
+        <h3>Something is wrong or a refund is needed</h3>
+        <p>Email <a href="mailto:{EMAIL}?subject=Print%20Empire%20support">{EMAIL}</a> with your macOS version and what happened. We answer within a few days. Refunds for App Store purchases are handled by Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+        <p><a href="/projects/print-empire/privacy/">Print Empire Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+"""
+
+project_page(
+    "print-empire",
+    "Print Empire: 3D Print Tycoon",
+    "/assets/projects/print-empire.png",
+    [("review", "Coming to the Mac App Store"), ("", "macOS"), ("", "Simulation")],
+    "A first-person business sim about 3D printing. Start in an abandoned flat with $200 and one spool of plastic, finish with a factory.",
+    """
+        <p>Clear the trash, buy a second-hand printer, pick a model and watch it print layer by layer. Take the print off the bed, pack every box by hand and sell from the shelf or ship bulk orders before the deadline. Chase daily trends, keep your rating up, service worn nozzles, hire packers, operators, sales managers and technicians, take a bank loan when you need to move fast.</p>
+        <h2>Six properties</h2>
+        <p>Abandoned flat, renovated flat, house with garage, office, a street storefront with walk-in customers, and a factory. Five printers, ten models, upgrades from a filament dryer to a packing conveyor, a top-down manager view, a day and night cycle, achievements and three save slots. English and Russian.</p>
+    """ + PE_FAQ,
+    category="GameApplication",
+    os_name="macOS",
+)
+
+page(
+    "/projects/print-empire/privacy/",
+    "Print Empire Privacy Policy — Huk Interactive",
+    "Print Empire collects no personal data: no accounts, no ads, no analytics. Saves stay on your Mac; Apple processes the in-app purchase.",
+    f"""
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / <a href="/projects/print-empire/">Print Empire</a> / Privacy</p>
+        <h1>Print Empire Privacy Policy</h1>
+        <p class="lead">Last updated December 9, 2026</p>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
+        <h2>Summary</h2>
+        <p>Print Empire: 3D Print Tycoon does not collect personal data. It has no accounts, no ads, no analytics, no tracking and no servers of its own. The game works offline.</p>
+        <h2>Data stored on your Mac</h2>
+        <p>Save slots, autosave and settings (language, graphics, volume, controls) are stored only on your Mac, in the app's sandbox container. We never receive them. Delete the app to delete them.</p>
+        <h2>Purchases</h2>
+        <p>The Full Game in-app purchase is processed by Apple. We never see your name, Apple Account or payment details. The game only asks Apple's StoreKit whether this Apple Account owns the Full Game, so it can unlock it. Apple's privacy policy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+        <h2>Steam version</h2>
+        <p>If you play the Steam version, Steam (Valve) receives your achievements and the in-game location shown as your Steam status. Valve's privacy policy applies to that data. The Mac App Store version contains no Steam code.</p>
+        <h2>Children</h2>
+        <p>The game is not directed at children under 13 and does not collect personal information from anyone.</p>
+        <h2>Changes and contact</h2>
+        <p>If this policy changes, the new version will be posted here with a new date. Questions: <a href="mailto:{EMAIL}?subject=Print%20Empire%20privacy">{EMAIL}</a>. The studio-wide policy for this website is at <a href="/privacy/">hukinteractive.com/privacy</a>.</p>
+      </div>
+    </section>
+    """,
+    active="projects",
 )
 
 project_page(
@@ -911,6 +976,8 @@ page(
 urls = [
     "/",
     "/projects/",
+    "/projects/print-empire/",
+    "/projects/print-empire/privacy/",
     "/projects/tire-empire/",
     "/projects/till/",
     "/projects/nook-sort/",

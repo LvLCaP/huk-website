@@ -1,0 +1,18 @@
+# Huk Interactive
+
+> Small independent game and app studio (Ukraine). We make casual mobile games, a first-person business sim for Mac, and small business apps. Contact: gubin2423@gmail.com. Updated December 9, 2026.
+
+## Games
+- [Print Empire: 3D Print Tycoon](https://hukinteractive.com/projects/print-empire/): first-person 3D printing business sim for macOS. Free to try on the Mac App Store; one-time Full Game purchase ($2.99 in the US) unlocks all six properties. No ads, no data collected.
+- [Till: Make Change](https://hukinteractive.com/projects/till/): 30-second cashier game for iPhone, live on the App Store.
+- [Nook Sort](https://hukinteractive.com/projects/nook-sort/): cozy book-sorting puzzle for iPhone, live on the App Store.
+- [Tire Empire Idle Factory](https://hukinteractive.com/projects/tire-empire/): idle tire factory for iPhone.
+- [Synapse: Build Your Own AI](https://hukinteractive.com/synapse/): idle game about growing an AI, iPhone.
+
+## Apps
+- [CrewTurn](https://hukinteractive.com/projects/crewturn/): operations app for short-term rental cleaning teams.
+- [Tucson Appliance Repair](https://hukinteractive.com/projects/tucson-appliance/), [OwnerLot](https://hukinteractive.com/projects/ownerlot/)
+
+## Policies and contact
+- [Privacy Policy](https://hukinteractive.com/privacy/) · [Terms](https://hukinteractive.com/terms/) · [Refund Policy](https://hukinteractive.com/refund/)
+- [Contact](https://hukinteractive.com/contact/)
