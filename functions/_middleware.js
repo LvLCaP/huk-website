@@ -9,7 +9,9 @@ const SERVE_ON_OLD_HOST = new Set(["/ads.txt", "/app-ads.txt"]);
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   // www.hukinteractive.com is attached to this Pages project only to redirect to the apex.
-  if (url.hostname === "www." + NEW_HOST) {
+  // hukinteractive.pages.dev (production alias) would be a crawlable duplicate of the site;
+  // preview hashes like abc123.hukinteractive.pages.dev already get X-Robots-Tag: noindex.
+  if (url.hostname === "www." + NEW_HOST || url.hostname === "hukinteractive.pages.dev") {
     url.protocol = "https:";
     url.hostname = NEW_HOST;
     url.port = "";
