@@ -6,7 +6,7 @@
 - [Print Empire: 3D Print Tycoon](https://hukinteractive.com/projects/print-empire/): first-person 3D printing business sim for macOS. Free to try on the Mac App Store; one-time Full Game purchase ($2.99 in the US) unlocks all six properties. No ads, no data collected.
 - [Till: Make Change](https://hukinteractive.com/projects/till/): 30-second cashier game for iPhone, live on the App Store.
 - [Nook Sort](https://hukinteractive.com/projects/nook-sort/): cozy book-sorting puzzle for iPhone, live on the App Store.
-- [Suds & Pegs: Cozy Laundry Sort](https://hukinteractive.com/projects/suds-and-pegs/): laundry color-sorting puzzle for iPhone and iPad, 300 solver-checked levels, daily puzzle, laundromat decor. Free with ads (none before level 20); Remove Ads $3.99. Coming to the App Store. [Privacy](https://hukinteractive.com/projects/suds-and-pegs/privacy/)
+- [Suds & Pegs: Cozy Laundry Sort](https://hukinteractive.com/projects/suds-and-pegs/): laundry color-sorting puzzle for iPhone and iPad (baskets, washers by color, a clothesline as buffer), 300 solver-checked levels, daily puzzle, laundromat decor. Free with ads (none before level 20); Remove Ads $3.99. Coming to the App Store. [Privacy](https://hukinteractive.com/projects/suds-and-pegs/privacy/)
 - [Tire Empire Idle Factory](https://hukinteractive.com/projects/tire-empire/): idle tire factory for iPhone.
 - [Synapse: Build Your Own AI](https://hukinteractive.com/synapse/): idle game about growing an AI, iPhone.
 

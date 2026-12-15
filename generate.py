@@ -184,7 +184,7 @@ PROJECTS = [
      "A 30-second cashier shift. Make exact change. Keep the combo alive.",
      [("live", "Live"), ("", "iOS", TILL_IOS)], "game"),
     ("/projects/suds-and-pegs/", "/assets/projects/suds-and-pegs.png", "Suds & Pegs",
-     "Cozy laundry-sorting puzzle. Hang the clothes, fold three of a color, furnish your laundromat.",
+     "Cozy laundry-sorting puzzle. Sort baskets of clothes into washers by color. Furnish your own laundromat.",
      [("review", "Coming to the App Store"), ("", "iOS")], "game"),
     ("/projects/nook-sort/", "/assets/projects/nook.png", "Nook Sort",
      "Cozy book-sorting puzzle. Fill a shelf, lock the color, keep the shop.",
@@ -524,7 +524,7 @@ SP_FAQ = f"""
         <h3>Where is my progress?</h3>
         <p>On your device. If iCloud is on for your Apple Account, the game also keeps a copy in your private iCloud storage, so your levels, coins and laundromat follow you to your other iPhone or iPad. We never see that copy.</p>
         <h3>I am stuck on a level</h3>
-        <p>Every level is checked by a solver before it ships, so every board can be cleared. Use Undo (three free per level), a hint, or an extra peg. Restarting a level is always free.</p>
+        <p>Every level is checked by a solver before it ships, so every board can be cleared. Use Undo (three free per level), a hint, or an extra peg for the clothesline. Restarting a level is always free.</p>
         <h3>How do I change ad consent?</h3>
         <p>If you are in a region where consent is required, open Settings in the game and tap <b>Privacy Choices</b>. Tracking permission on iOS is in the iPhone Settings app, under Privacy &amp; Security → Tracking.</p>
         <h3>How do I start over?</h3>
@@ -539,12 +539,12 @@ project_page(
     "Suds & Pegs: Cozy Laundry Sort",
     "/assets/projects/suds-and-pegs.png",
     [("review", "Coming to the App Store"), ("", "iOS"), ("", "Puzzle")],
-    "A cozy laundry-sorting puzzle for iPhone and iPad. Tap a washer, hang the clothes on the line, and clear every load by color.",
+    "A cozy laundry-sorting puzzle for iPhone and iPad. Tap the top item in a basket, send it to the washer of its color, and use the clothesline when you need a spare spot.",
     """
-        <p>Suds &amp; Pegs is our laundry puzzle. Washers wait in a queue, each full of clothes in mixed colors. Tap the front washer and its next item goes to the line. Three of one color in a row on the line fold into a clean stack. Fill the line with no match and the board is stuck: undo and think again. No timers, no lives.</p>
+        <p>Suds &amp; Pegs is our laundry puzzle. Baskets of clothes sit at the bottom; every item is visible, but you can only take the top one. Washers wait in a queue above, each one a single color with room for three. Tap an item and it flies into a washer of its color. If none is free, it goes on the clothesline, which has five pegs. A full washer spins away, the next one rolls in, and matching clothes jump off the line into it. Run out of pegs with no move left and the board is stuck: undo and think again. No timers, no lives.</p>
         <h2>What is in the basket</h2>
         <ul>
-          <li>300 hand-checked levels. New ideas arrive slowly: a basin that holds one item, washers with lids, laundry bags, stubborn stains and matching pairs.</li>
+          <li>300 levels. New ideas arrive slowly: pairs of socks that need two spots, zipped mesh bags, stains that rest on the line first, delicates that go to a hand-wash basin, and baskets with lids that open later.</li>
           <li>Every tenth level is a harder board. Every level was solved by a computer solver before it shipped.</li>
           <li>A daily puzzle with an optional timer and a streak.</li>
           <li>Three laundromats to furnish with coins you earn: 8 spots each, 3 styles per spot.</li>
