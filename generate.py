@@ -183,6 +183,9 @@ PROJECTS = [
     ("/projects/till/", "/assets/projects/till.png", "Till: Make Change",
      "A 30-second cashier shift. Make exact change. Keep the combo alive.",
      [("live", "Live"), ("", "iOS", TILL_IOS)], "game"),
+    ("/projects/suds-and-pegs/", "/assets/projects/suds-and-pegs.png", "Suds & Pegs",
+     "Cozy laundry-sorting puzzle. Hang the clothes, fold three of a color, furnish your laundromat.",
+     [("review", "Coming to the App Store"), ("", "iOS")], "game"),
     ("/projects/nook-sort/", "/assets/projects/nook.png", "Nook Sort",
      "Cozy book-sorting puzzle. Fill a shelf, lock the color, keep the shop.",
      [("live", "Live"), ("", "iOS", NOOK_IOS)], "game"),
@@ -228,12 +231,12 @@ def software_ld(name, desc, url, app_id=None, category="Game", os_name="iOS"):
 page(
     "/",
     "Huk Interactive — Game and App Studio",
-    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Suds & Pegs, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
       </div>
     </div>
     <section class="hero" id="home">
@@ -326,7 +329,7 @@ page(
 page(
     "/projects/",
     "Projects — Huk Interactive",
-    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Suds & Pegs, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <section class="page-hero">
       <div class="container">
@@ -506,6 +509,86 @@ page(
         <p>The game is not directed at children under 13 and does not collect personal information from anyone.</p>
         <h2>Changes and contact</h2>
         <p>If this policy changes, the new version will be posted here with a new date. Questions: <a href="mailto:{EMAIL}?subject=Print%20Empire%20privacy">{EMAIL}</a>. The studio-wide policy for this website is at <a href="/privacy/">hukinteractive.com/privacy</a>.</p>
+      </div>
+    </section>
+    """,
+    active="projects",
+)
+
+SP_FAQ = f"""
+        <h2>Free to play, fair ads</h2>
+        <p>Suds &amp; Pegs is free. Ads never appear before level 20, never after a lost or stuck board, and never more than once every three and a half minutes of play. A short video ad is always optional: watch one when you want an extra undo, a hint or a spare peg. <b>Remove Ads ($3.99 in the US; local prices vary)</b> is a one-time purchase that turns off every ad that is not your own choice. Coin packs are optional.</p>
+        <h2>Support</h2>
+        <h3>I bought Remove Ads. How do I get it back on a new iPhone or iPad?</h3>
+        <p>Open Settings in the game and tap <b>Restore Purchases</b>. The shop has the same button. Use the Apple Account you bought it with.</p>
+        <h3>Where is my progress?</h3>
+        <p>On your device. If iCloud is on for your Apple Account, the game also keeps a copy in your private iCloud storage, so your levels, coins and laundromat follow you to your other iPhone or iPad. We never see that copy.</p>
+        <h3>I am stuck on a level</h3>
+        <p>Every level is checked by a solver before it ships, so every board can be cleared. Use Undo (three free per level), a hint, or an extra peg. Restarting a level is always free.</p>
+        <h3>How do I change ad consent?</h3>
+        <p>If you are in a region where consent is required, open Settings in the game and tap <b>Privacy Choices</b>. Tracking permission on iOS is in the iPhone Settings app, under Privacy &amp; Security → Tracking.</p>
+        <h3>How do I start over?</h3>
+        <p>Settings → <b>Reset progress</b>. This clears levels, coins and decor on this device and in iCloud. Purchases are kept and can be restored.</p>
+        <h3>Something is wrong or a refund is needed</h3>
+        <p>Email <a href="mailto:{EMAIL}?subject=Suds%20%26%20Pegs%20support">{EMAIL}</a> with your device, iOS version and what happened. We answer within a few days. Refunds for App Store purchases are handled by Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+        <p><a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+"""
+
+project_page(
+    "suds-and-pegs",
+    "Suds & Pegs: Cozy Laundry Sort",
+    "/assets/projects/suds-and-pegs.png",
+    [("review", "Coming to the App Store"), ("", "iOS"), ("", "Puzzle")],
+    "A cozy laundry-sorting puzzle for iPhone and iPad. Tap a washer, hang the clothes on the line, and clear every load by color.",
+    """
+        <p>Suds &amp; Pegs is our laundry puzzle. Washers wait in a queue, each full of clothes in mixed colors. Tap the front washer and its next item goes to the line. Three of one color in a row on the line fold into a clean stack. Fill the line with no match and the board is stuck: undo and think again. No timers, no lives.</p>
+        <h2>What is in the basket</h2>
+        <ul>
+          <li>300 hand-checked levels. New ideas arrive slowly: a basin that holds one item, washers with lids, laundry bags, stubborn stains and matching pairs.</li>
+          <li>Every tenth level is a harder board. Every level was solved by a computer solver before it shipped.</li>
+          <li>A daily puzzle with an optional timer and a streak.</li>
+          <li>Three laundromats to furnish with coins you earn: 8 spots each, 3 styles per spot.</li>
+          <li>Colorblind mode: every color also has its own pattern.</li>
+          <li>English, Ukrainian, Russian, Spanish, German, French and Brazilian Portuguese.</li>
+        </ul>
+    """ + SP_FAQ,
+    category="GameApplication",
+)
+
+page(
+    "/projects/suds-and-pegs/privacy/",
+    "Suds & Pegs Privacy Policy — Huk Interactive",
+    "Suds & Pegs has no accounts and no analytics. Ads come from Google AdMob with your consent where required; progress stays on your device and in your iCloud.",
+    f"""
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / <a href="/projects/suds-and-pegs/">Suds &amp; Pegs</a> / Privacy</p>
+        <h1>Suds &amp; Pegs Privacy Policy</h1>
+        <p class="lead">Last updated December 14, 2026</p>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
+        <h2>Summary</h2>
+        <p>Suds &amp; Pegs: Cozy Laundry Sort is a puzzle game for iPhone and iPad by Huk Interactive. It has no accounts, no sign-in, no analytics and no servers of its own. We do not collect your name, email, contacts, location or photos. The only third party that receives data from the game is Google, which shows ads through Google AdMob.</p>
+        <h2>Data stored on your device and in your iCloud</h2>
+        <p>Your levels, coins, hints, laundromat decor, daily streak and settings are stored on your device. If iCloud is on for your Apple Account, the game also keeps a copy in Apple's iCloud key-value storage, so your progress can move between your own devices. That copy lives in your iCloud account; we cannot read it. Settings → Reset progress in the game erases it, and deleting the app removes the local copy.</p>
+        <h2>Ads (Google AdMob)</h2>
+        <p>The free version shows ads from Google AdMob: a full-screen ad after some wins (never before level 20, never after a loss, at most once every three and a half minutes of play) and optional video ads that you choose to watch for a reward. Remove Ads turns off the full-screen ads.</p>
+        <p>To show and measure ads, the Google Mobile Ads SDK collects information such as your device's IP address, device model and OS version, app interactions with ads, and diagnostic and crash data from the ad SDK. Only if you allow tracking does it use your device's advertising identifier (IDFA).</p>
+        <ul>
+          <li><strong>Consent.</strong> In the EEA, the UK, Switzerland and US states with privacy laws that require it, the game shows Google's consent form (User Messaging Platform) before personalised ads. You can change your choice at any time: Settings → Privacy Choices in the game.</li>
+          <li><strong>Tracking.</strong> On iOS the game asks your permission through App Tracking Transparency. If you decline, no advertising identifier is shared and ads are not personalised with it. You can change this in the iPhone Settings app → Privacy &amp; Security → Tracking.</li>
+        </ul>
+        <p>Google's use of this data is described in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a> and in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+        <h2>Purchases</h2>
+        <p>Remove Ads and coin packs are processed by Apple. We never see your name, Apple Account or payment details. The game only asks Apple's StoreKit which purchases this Apple Account owns. Apple's privacy policy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+        <h2>Children</h2>
+        <p>The game is not directed at children under 13, and we do not knowingly collect personal information from children. Ad requests are not marked as child-directed. If you believe a child's data was collected through ads in the game, contact us and we will help you make a request to Google.</p>
+        <h2>Your rights</h2>
+        <p>We hold no personal data about you, so there is nothing for us to export or delete. For data processed by Google for ads, use the in-game Privacy Choices, your device's tracking settings and <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>.</p>
+        <h2>Changes and contact</h2>
+        <p>If this policy changes, the new version will be posted here with a new date. Questions: <a href="mailto:{EMAIL}?subject=Suds%20%26%20Pegs%20privacy">{EMAIL}</a>. The studio-wide policy for this website is at <a href="/privacy/">hukinteractive.com/privacy</a>.</p>
       </div>
     </section>
     """,
@@ -783,7 +866,7 @@ page(
         <p>For Google’s own controls, see <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies in advertising</a>. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
 
         <h2>3. Our games and apps</h2>
-        <p>Most of our apps have no account and keep progress on your device. Some games, such as Till: Make Change and Nook Sort, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. CrewTurn’s policy is at <a href="https://crewturn.hukinteractive.com/privacy/">crewturn.hukinteractive.com/privacy</a>. Each App Store listing also shows the app’s privacy details.</p>
+        <p>Most of our apps have no account and keep progress on your device. Some games, such as Till: Make Change, Nook Sort and Suds &amp; Pegs, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. CrewTurn’s policy is at <a href="https://crewturn.hukinteractive.com/privacy/">crewturn.hukinteractive.com/privacy</a>. Each App Store listing also shows the app’s privacy details.</p>
 
         <h2>4. Who processes data for us (subprocessors)</h2>
         <ul>
@@ -981,6 +1064,8 @@ urls = [
     "/projects/tire-empire/",
     "/projects/till/",
     "/projects/nook-sort/",
+    "/projects/suds-and-pegs/",
+    "/projects/suds-and-pegs/privacy/",
     "/projects/sudoku-ink/",
     "/projects/crewturn/",
     "/projects/tucson-appliance/",
