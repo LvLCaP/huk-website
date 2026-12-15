@@ -186,6 +186,9 @@ PROJECTS = [
     ("/projects/suds-and-pegs/", "/assets/projects/suds-and-pegs.png", "Suds & Pegs",
      "Cozy laundry-sorting puzzle. Sort baskets of clothes into washers by color. Furnish your own laundromat.",
      [("review", "Coming to the App Store"), ("", "iOS")], "game"),
+    ("/projects/moonlit-owls/", "/assets/projects/moonlit-owls.png", "Moonlit Owls",
+     "Calm logic puzzle. Seat one owl in every row, column and grove. No timer, no lives, honest hints.",
+     [("review", "Coming to the App Store"), ("", "iOS")], "game"),
     ("/projects/nook-sort/", "/assets/projects/nook.png", "Nook Sort",
      "Cozy book-sorting puzzle. Fill a shelf, lock the color, keep the shop.",
      [("live", "Live"), ("", "iOS", NOOK_IOS)], "game"),
@@ -231,12 +234,12 @@ def software_ld(name, desc, url, app_id=None, category="Game", os_name="iOS"):
 page(
     "/",
     "Huk Interactive — Game and App Studio",
-    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Suds & Pegs, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Suds & Pegs, Moonlit Owls, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Moonlit Owls</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Moonlit Owls</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
       </div>
     </div>
     <section class="hero" id="home">
@@ -329,7 +332,7 @@ page(
 page(
     "/projects/",
     "Projects — Huk Interactive",
-    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Suds & Pegs, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Suds & Pegs, Moonlit Owls, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <section class="page-hero">
       <div class="container">
@@ -589,6 +592,87 @@ page(
         <p>We hold no personal data about you, so there is nothing for us to export or delete. For data processed by Google for ads, use the in-game Privacy Choices, your device's tracking settings and <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>.</p>
         <h2>Changes and contact</h2>
         <p>If this policy changes, the new version will be posted here with a new date. Questions: <a href="mailto:{EMAIL}?subject=Suds%20%26%20Pegs%20privacy">{EMAIL}</a>. The studio-wide policy for this website is at <a href="/privacy/">hukinteractive.com/privacy</a>.</p>
+      </div>
+    </section>
+    """,
+    active="projects",
+)
+
+MO_FAQ = f"""
+        <h2>Free to play, fair ads</h2>
+        <p>Moonlit Owls is free. A full-screen ad can appear only after you solve a puzzle and tap Next: never before level 16, never in the middle of a puzzle, never after a mistake, and at most once every three and a half minutes. Video ads are always your choice: watch one for two extra hints. You get three free hints every day. <b>Remove Ads ($4.99 in the US; local prices vary)</b> is a one-time purchase that turns off the full-screen ads and gives unlimited hints.</p>
+        <h2 id="support">Support</h2>
+        <h3>I bought Remove Ads. How do I get it back on a new iPhone or iPad?</h3>
+        <p>Open Settings in the game and tap <b>Restore Purchases</b>. The shop has the same button. Use the Apple Account you bought it with.</p>
+        <h3>Where is my progress?</h3>
+        <p>On your device. If iCloud is on for your Apple Account, the game also keeps a copy in your private iCloud storage, so solved puzzles, your owl album and settings follow you to your other iPhone or iPad. We never see that copy.</p>
+        <h3>I am stuck on a puzzle</h3>
+        <p>Every puzzle has exactly one solution, and a solver checked that it can be reached by logic alone, without guessing. Tap Hint: it first points out any owl or cross that cannot be right, then shows the next logical step and explains why it works. Undo is free and unlimited.</p>
+        <h3>The colors are hard to tell apart</h3>
+        <p>Turn on <b>Patterns</b> in Settings. Every grove then also gets its own pattern, so the board can be read without color.</p>
+        <h3>How do I change ad consent?</h3>
+        <p>If you are in a region where consent is required, open Settings in the game and tap <b>Privacy Choices</b>. Tracking permission on iOS is in the iPhone Settings app, under Privacy &amp; Security → Tracking.</p>
+        <h3>Something is wrong or a refund is needed</h3>
+        <p>Email <a href="mailto:{EMAIL}?subject=Moonlit%20Owls%20support">{EMAIL}</a> with your device, iOS version and what happened. We answer within a few days. Refunds for App Store purchases are handled by Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+        <p><a href="/projects/moonlit-owls/privacy/">Moonlit Owls Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+"""
+
+project_page(
+    "moonlit-owls",
+    "Moonlit Owls: Calm Logic Puzzle",
+    "/assets/projects/moonlit-owls.png",
+    [("review", "Coming to the App Store"), ("", "iOS"), ("", "Puzzle")],
+    "A calm logic puzzle for iPhone and iPad. Seat one owl in every row, every column and every grove, and keep the owls from touching.",
+    """
+        <p>Moonlit Owls is our logic puzzle. The board is a grove split into colored areas. Place one owl in every row, every column and every area, and no two owls may touch, not even at a corner. Mark the squares you have ruled out with a cross, or drag across them. There is no timer and no lives: think as long as you like.</p>
+        <h2>What is in the grove</h2>
+        <ul>
+          <li>300 puzzles in three chapters. The Grove teaches the classic rules. Lantern Path adds lanterns that count the owls around them. Twin Branches asks for two owls in every row, column and area on larger boards.</li>
+          <li>Every puzzle has exactly one solution, and a solver checked that it can be reached by logic alone. Difficulty is set by the reasoning a puzzle needs, not by board size.</li>
+          <li>Hints that explain why a move is right, not just where it goes.</li>
+          <li>An optional daily puzzle; you can catch up on any of the last 30 days.</li>
+          <li>An album of 30 owls to collect as you solve.</li>
+          <li>Patterns for colorblind players, Night and Dawn themes, sound and haptics you can turn off.</li>
+          <li>English, Ukrainian, Russian, Spanish, German, French and Brazilian Portuguese.</li>
+        </ul>
+    """ + MO_FAQ,
+    category="GameApplication",
+)
+
+page(
+    "/projects/moonlit-owls/privacy/",
+    "Moonlit Owls Privacy Policy — Huk Interactive",
+    "Moonlit Owls has no accounts and no analytics. Ads come from Google AdMob with your consent where required; progress stays on your device and in your iCloud.",
+    f"""
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / <a href="/projects/moonlit-owls/">Moonlit Owls</a> / Privacy</p>
+        <h1>Moonlit Owls Privacy Policy</h1>
+        <p class="lead">Last updated December 15, 2026</p>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
+        <h2>Summary</h2>
+        <p>Moonlit Owls: Calm Logic Puzzle is a puzzle game for iPhone and iPad by Huk Interactive. It has no accounts, no sign-in, no analytics and no servers of its own. We do not collect your name, email, contacts, location or photos. The only third party that receives data from the game is Google, which shows ads through Google AdMob.</p>
+        <h2>Data stored on your device and in your iCloud</h2>
+        <p>Solved puzzles, your place in each chapter, daily puzzles, hints left, your owl album and settings are stored on your device. If iCloud is on for your Apple Account, the game also keeps a copy in Apple's iCloud key-value storage, so your progress can move between your own devices. That copy lives in your iCloud account; we cannot read it. Deleting the app removes the local copy.</p>
+        <h2>Ads (Google AdMob)</h2>
+        <p>The free version shows ads from Google AdMob: a full-screen ad after some solved puzzles (never before level 16, never during a puzzle, at most once every three and a half minutes) and optional video ads that you choose to watch for extra hints. Remove Ads turns off the full-screen ads.</p>
+        <p>To show and measure ads, the Google Mobile Ads SDK collects information such as your device's IP address, device model and OS version, app interactions with ads, and diagnostic and crash data from the ad SDK. Only if you allow tracking does it use your device's advertising identifier (IDFA).</p>
+        <ul>
+          <li><strong>Consent.</strong> In the EEA, the UK, Switzerland and US states with privacy laws that require it, the game shows Google's consent form (User Messaging Platform) before personalised ads. You can change your choice at any time: Settings → Privacy Choices in the game.</li>
+          <li><strong>Tracking.</strong> On iOS the game asks your permission through App Tracking Transparency. If you decline, no advertising identifier is shared and ads are not personalised with it. You can change this in the iPhone Settings app → Privacy &amp; Security → Tracking.</li>
+        </ul>
+        <p>Google's use of this data is described in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a> and in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+        <h2>Purchases</h2>
+        <p>Remove Ads is processed by Apple. We never see your name, Apple Account or payment details. The game only asks Apple's StoreKit which purchases this Apple Account owns. Apple's privacy policy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+        <h2>Children</h2>
+        <p>The game is not directed at children under 13, and we do not knowingly collect personal information from children. Ad requests are not marked as child-directed. If you believe a child's data was collected through ads in the game, contact us and we will help you make a request to Google.</p>
+        <h2>Your rights</h2>
+        <p>We hold no personal data about you, so there is nothing for us to export or delete. For data processed by Google for ads, use the in-game Privacy Choices, your device's tracking settings and <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>.</p>
+        <h2>Changes and contact</h2>
+        <p>If this policy changes, the new version will be posted here with a new date. Questions: <a href="mailto:{EMAIL}?subject=Moonlit%20Owls%20privacy">{EMAIL}</a>. The studio-wide policy for this website is at <a href="/privacy/">hukinteractive.com/privacy</a>.</p>
       </div>
     </section>
     """,
@@ -866,7 +950,7 @@ page(
         <p>For Google’s own controls, see <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies in advertising</a>. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
 
         <h2>3. Our games and apps</h2>
-        <p>Most of our apps have no account and keep progress on your device. Some games, such as Till: Make Change, Nook Sort and Suds &amp; Pegs, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. CrewTurn’s policy is at <a href="https://crewturn.hukinteractive.com/privacy/">crewturn.hukinteractive.com/privacy</a>. Each App Store listing also shows the app’s privacy details.</p>
+        <p>Most of our apps have no account and keep progress on your device. Some games, such as Till: Make Change, Nook Sort, Suds &amp; Pegs and Moonlit Owls, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/projects/moonlit-owls/privacy/">Moonlit Owls</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. CrewTurn’s policy is at <a href="https://crewturn.hukinteractive.com/privacy/">crewturn.hukinteractive.com/privacy</a>. Each App Store listing also shows the app’s privacy details.</p>
 
         <h2>4. Who processes data for us (subprocessors)</h2>
         <ul>
@@ -1066,6 +1150,8 @@ urls = [
     "/projects/nook-sort/",
     "/projects/suds-and-pegs/",
     "/projects/suds-and-pegs/privacy/",
+    "/projects/moonlit-owls/",
+    "/projects/moonlit-owls/privacy/",
     "/projects/sudoku-ink/",
     "/projects/crewturn/",
     "/projects/tucson-appliance/",
