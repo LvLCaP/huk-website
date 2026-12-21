@@ -60,12 +60,13 @@ def page(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261209" />
+  <link rel="stylesheet" href="/styles.css?v=20261221" />
   <script src="/consent.js?v=20261209"></script>
   <script type="application/ld+json">
   [{{
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "{SITE}/#organization",
     "name": "Huk Interactive",
     "url": "{SITE}/",
     "logo": "{SITE}/assets/logo.svg",
@@ -83,7 +84,7 @@ def page(
     "@type": "WebSite",
     "name": "Huk Interactive",
     "url": "{SITE}/",
-    "publisher": {{"@type": "Organization", "name": "Huk Interactive"}}
+    "publisher": {{"@id": "{SITE}/#organization"}}
   }}{extra_ld}]
   </script>
 </head>
@@ -181,7 +182,7 @@ PROJECTS = [
      "Idle tire plant. Build the line, stack the rubber, grow the factory.",
      [("ship", "Preparing for App Store"), ("", "iOS")], "game"),
     ("/projects/till/", "/assets/projects/till.png", "Till: Make Change",
-     "A 30-second cashier shift. Make exact change. Keep the combo alive.",
+     "Cashier game for practicing counting change. Make exact change before the customer walks.",
      [("live", "Live"), ("", "iOS", TILL_IOS)], "game"),
     ("/projects/suds-and-pegs/", "/assets/projects/suds-and-pegs.png", "Suds & Pegs",
      "Cozy laundry-sorting puzzle. Sort baskets of clothes into washers by color. Furnish your own laundromat.",
@@ -358,14 +359,15 @@ page(
 )
 
 
-def project_page(slug, name, img, status_pills, lead, body, app_id=None, category="GameApplication", extra_links="", os_name="iOS"):
+def project_page(slug, name, img, status_pills, lead, body, app_id=None, category="GameApplication", extra_links="", os_name="iOS",
+                 title=None, description=None, ld=None):
     pills = render_pills(status_pills)
     url = f"{SITE}/projects/{slug}/"
-    ld = software_ld(name, lead, url, app_id, category, os_name)
+    ld = ld or software_ld(name, lead, url, app_id, category, os_name)
     page(
         f"/projects/{slug}/",
-        f"{name} — Huk Interactive",
-        lead,
+        title or f"{name} — Huk Interactive",
+        description or lead,
         f"""
     <section class="page-hero">
       <div class="container">
@@ -394,22 +396,153 @@ def project_page(slug, name, img, status_pills, lead, body, app_id=None, categor
     )
 
 
+# --- Till: Make Change (answer-first page, FAQ and schema for search and AI assistants) ---
+import json as _json
+from html import escape as _esc
+
+TILL_URL = f"{SITE}/projects/till/"
+TILL_LANGS = ("English, Arabic, Chinese (Simplified), French, German, Hindi, Indonesian, Italian, "
+              "Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Ukrainian")
+TILL_LEAD = ("Till: Make Change is a cashier game for iPhone and iPad for practicing counting change. "
+             "A customer pays, and you tap bills and coins to hand back the exact change before their patience runs out. "
+             "It is quick practice for new cashiers, kids learning to count money, and adults who want faster mental math.")
+TILL_SHOTS = [
+    ("/assets/projects/till/screen-1.webp", "A customer card shows the total, the amount paid and the change due, with coin and bill buttons below."),
+    ("/assets/projects/till/screen-2.webp", "Shift results: tips earned, three stars and a Speed Demon badge."),
+    ("/assets/projects/till/screen-3.webp", "Daily bonus calendar with a seven-day streak."),
+    ("/assets/projects/till/screen-4.webp", "Main menu with the four tills: Corner shop, Airport, Diner and Night market."),
+]
+# (question, answer as HTML). The same text feeds the visible FAQ and the FAQPage JSON-LD.
+TILL_FAQ = [
+    ("What is Till: Make Change?",
+     "Till: Make Change is a cashier and money math game for iPhone and iPad. Each customer shows what they owe and what they paid, and you build the exact change from bills and coins against the clock. It is made by Huk Interactive, a small independent studio from Ukraine."),
+    ("Can Till help me practice counting change?",
+     "Yes, it is built around that one skill. You see the total, the amount paid and the change due, then count it out yourself. Using the fewest pieces earns a Perfect, so you learn the efficient way to give change. Amounts start in whole dollars and get harder as you go: quarters, then nickels, then exact cents. Practice mode has no clock, and if you pause, the game highlights the next coin or bill. It is a game for repetition, not a formal cashier course."),
+    ("Who is Till for?",
+     "New or future cashiers who want to count back change faster, kids who are learning coins and bills, and adults who enjoy short mental-math sessions. A shift lasts about a minute or less, so it fits into a short break."),
+    ("Is Till suitable for kids?",
+     "Till is rated 4+ on the App Store. It is not in the App Store Kids category: it shows ads and offers in-app purchases, so younger children should play with a parent nearby. Parents can switch off the banner and full-screen ads with the No Ads purchase."),
+    ("Which currency does Till use?",
+     "US dollars: pennies, nickels, dimes, quarters and $1, $5, $10, $20 and $50 bills. Other currencies are not available."),
+    ("Which languages does Till support?",
+     f"{TILL_LANGS}."),
+    ("Does Till have ads?",
+     "Yes, from Google AdMob: a banner on the main menu and, after your first three shifts, a full-screen ad at most once every three shifts. Video ads are always optional, for example to add 10 seconds to a shift or to double your tips. The one-time No Ads or Till Pro purchase removes the banner and full-screen ads and gives those rewards without a video. Where the law requires it, the game asks for ad consent, and on iOS it asks before using the advertising identifier."),
+    ("What can I buy in Till?",
+     "All purchases are optional: No Ads; Till Pro (No Ads plus tips, boosts and a gold till skin); a Starter Pack (tips and a neon till skin); and tip packs. The App Store shows the price in your local currency. Apple processes every purchase, and Restore purchases in the shop brings back what you already bought."),
+    ("Does Till work offline?",
+     "Yes. Shifts, Practice mode and your progress work without an internet connection. Ads, Game Center leaderboards and purchases need a connection."),
+    ("Do I need an account? Where is my progress saved?",
+     "No account is needed. Progress (tips, streak, upgrades and skins) is saved on your iPhone or iPad and is not uploaded to our servers. Deleting the app deletes that progress."),
+    ("Which devices does Till run on?",
+     "iPhone and iPad with iOS or iPadOS 17 or later. Download it from the App Store: apps.apple.com/app/id6801702190."),
+    ("How do I get support?",
+     f"Email {EMAIL} with your device, iOS version and what happened. App Store refunds are handled by Apple at reportaproblem.apple.com."),
+]
+
+def _till_answer_html(q, a):
+    a = _esc(a)
+    a = a.replace("apps.apple.com/app/id6801702190", f'<a href="{TILL_APP_STORE}">apps.apple.com/app/id6801702190</a>')
+    a = a.replace(EMAIL, f'<a href="mailto:{EMAIL}?subject=Till%20support">{EMAIL}</a>')
+    a = a.replace("reportaproblem.apple.com", '<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>')
+    return a
+
+TILL_APP_STORE = "https://apps.apple.com/app/id6801702190"
+
+till_faq_html = "".join(
+    f'\n        <h3>{_esc(q)}</h3>\n        <p>{_till_answer_html(q, a)}</p>' for q, a in TILL_FAQ
+)
+till_shots_html = "".join(
+    f'\n          <figure><img src="{src}" alt="{_esc(alt)}" width="440" height="956" loading="lazy" decoding="async" /></figure>'
+    for src, alt in TILL_SHOTS
+)
+
+till_ld = _json.dumps([
+    {
+        "@context": "https://schema.org",
+        "@type": ["SoftwareApplication", "VideoGame"],
+        "@id": f"{TILL_URL}#app",
+        "name": "Till: Make Change",
+        "alternateName": "Till",
+        "description": TILL_LEAD,
+        "url": TILL_URL,
+        "sameAs": [TILL_APP_STORE],
+        "installUrl": TILL_APP_STORE,
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Educational cashier and money math game",
+        "genre": ["Simulation", "Casual", "Educational"],
+        "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
+        "gamePlatform": ["iPhone", "iPad"],
+        "playMode": "SinglePlayer",
+        "contentRating": "4+",
+        "inLanguage": ["en", "ar", "zh-Hans", "fr", "de", "hi", "id", "it", "ja", "ko", "pt-BR", "ru", "es", "tr", "uk"],
+        "image": f"{SITE}/assets/projects/till.png",
+        "screenshot": [f"{SITE}{src}" for src, _ in TILL_SHOTS],
+        "audience": {"@type": "Audience", "audienceType": "Cashiers, kids learning to count money, adults practicing mental math"},
+        "author": {"@id": f"{SITE}/#organization"},
+        "publisher": {"@id": f"{SITE}/#organization"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": TILL_APP_STORE, "availability": "https://schema.org/InStock"},
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": f"{TILL_URL}#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in TILL_FAQ
+        ],
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Projects", "item": f"{SITE}/projects/"},
+            {"@type": "ListItem", "position": 3, "name": "Till: Make Change", "item": TILL_URL},
+        ],
+    },
+], ensure_ascii=False)[1:-1]  # page() wraps everything in one JSON-LD array
+
 project_page(
     "till",
     "Till: Make Change",
     "/assets/projects/till.png",
-    [("live", "Ready for distribution"), ("", "iOS", TILL_IOS), ("", "Arcade")],
-    "A 30-second cashier shift. A customer overpays. You make exact change before they walk.",
-    """
-        <p>Till is a one-thumb money game. You see TOTAL, PAID, and the change due. Tap bills and coins until the drawer is exact. The fewest pieces is a Perfect. Miss or stall and the combo dies.</p>
-        <h2>The loop</h2>
-        <p>Each shift is short on purpose. Thirty seconds is enough to feel clever and not enough to get comfortable. Daily modifiers change the rush: Black Friday, coin hops, big spenders, happy hour. Play once a day if you want the streak. Bank tips for longer shifts, more patience, and hotter combos.</p>
-        <h2>Monetization we actually designed</h2>
-        <p>A short ad can keep the shop open for ten more seconds or double the tips. No Ads and a starter pack are one-time purchases. There is no account. Progress stays on the iPhone. Apple handles every purchase.</p>
-        <p>Till is live on the App Store.</p>
+    [("live", "Live on the App Store"), ("", "iPhone & iPad", TILL_APP_STORE), ("", "Cashier game")],
+    TILL_LEAD,
+    f"""
+        <h2>At a glance</h2>
+        <ul>
+          <li><b>What it is:</b> a fast, one-thumb cashier and money math game.</li>
+          <li><b>Who it is for:</b> new cashiers, kids learning coins and bills, adults who like quick mental math.</li>
+          <li><b>Devices:</b> iPhone and iPad, iOS and iPadOS 17 or later.</li>
+          <li><b>Money:</b> US dollars and cents.</li>
+          <li><b>Languages:</b> {TILL_LANGS}.</li>
+          <li><b>On the App Store:</b> free download with optional in-app purchases; ads can be removed with a one-time purchase.</li>
+          <li><b>Account:</b> none. Progress stays on your device.</li>
+          <li><b>Developer:</b> Huk Interactive (App Store seller name: Vitalii Huk).</li>
+        </ul>
+        <h2>How a shift works</h2>
+        <p>Each customer card shows the <b>total</b>, what the customer <b>paid</b> and the <b>change due</b>. Tap coins and bills to build that amount, then tap Give. Use the fewest pieces for a Perfect and keep your combo going. A shift starts at about 40 seconds and every customer has a patience bar, so there is no time to stall. Upgrades and boosts make shifts longer.</p>
+        <h2>Ways to practice</h2>
+        <ul>
+          <li><b>Practice mode</b> with no clock, to learn the drawer at your own pace.</li>
+          <li><b>Hints:</b> pause for a moment and the next coin or bill on the shortest path lights up.</li>
+          <li><b>Four tills</b> with up to three stars each: Corner shop, Diner (small tickets, more coins), Airport (bigger bills, $50 in the drawer) and Night market (odd cents, tight crowd).</li>
+          <li><b>Real-life snags:</b> the drawer can run out of a coin, so you find another way to make the amount. VIP and golden customers tip more; rush customers will not wait.</li>
+          <li><b>A reason to come back:</b> day and night shifts, a new daily rush (Black Friday, Happy hour, Tax day and more), daily tickets, a 7-day reward calendar, lucky drawers with rare till skins, ranks, badges and Game Center leaderboards.</li>
+        </ul>
+        <h2>Screenshots</h2>
+        <div class="shots">{till_shots_html}
+        </div>
+        <p><a class="btn btn-primary" href="{TILL_APP_STORE}" target="_blank" rel="noopener noreferrer">Download Till on the App Store</a></p>
+        <h2 id="faq">Frequently asked questions</h2>{till_faq_html}
+        <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+        <p class="breadcrumbs">Page updated <time datetime="2026-12-21">December 21, 2026</time>.</p>
     """,
     app_id="6801702190",
-    extra_links=f'<a class="btn btn-primary" href="{TILL_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
+    extra_links=f'<a class="btn btn-primary" href="{TILL_APP_STORE}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
+    title="Till: Make Change — Cashier Game for Counting Change",
+    description="Till: Make Change is an iPhone and iPad cashier game for practicing counting change in US dollars. For new cashiers, kids learning money and adults.",
+    ld=till_ld,
 )
 
 project_page(
@@ -1171,8 +1304,11 @@ urls = [
     "/ninebox/terms/",
 ]
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+# lastmod only where the date of the last real content change is known.
+LASTMOD = {"/projects/till/": "2026-12-21"}
 for u in urls:
-    sitemap.append(f"  <url><loc>{SITE}{u}</loc><changefreq>weekly</changefreq></url>")
+    lm = f"<lastmod>{LASTMOD[u]}</lastmod>" if u in LASTMOD else ""
+    sitemap.append(f"  <url><loc>{SITE}{u}</loc>{lm}<changefreq>weekly</changefreq></url>")
 # Hand-written app pages (not generated here) that must stay in the sitemap.
 for u, freq in [
     ("/neatproof/", "monthly"),
