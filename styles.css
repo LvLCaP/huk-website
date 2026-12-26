@@ -23,6 +23,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps #support, #faq and other anchors clear of the sticky header. */
+  scroll-padding-top: 96px;
 }
 
 body {
