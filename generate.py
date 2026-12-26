@@ -182,7 +182,6 @@ OWNERLOT_IOS = "https://apps.apple.com/us/app/id6809220709"
 SYNAPSE_IOS = "https://apps.apple.com/us/app/id6841716701"
 AUTORIVIO_IOS = "https://apps.apple.com/us/app/id6844155799"
 NAIL_IOS = "https://apps.apple.com/us/app/id6836152133"
-TAZ_IOS = "https://apps.apple.com/us/app/id6802077353"
 
 PROJECTS = [
     ("/projects/print-empire/", "/assets/projects/print-empire.png", "Print Empire: 3D Print Tycoon",
@@ -215,9 +214,6 @@ PROJECTS = [
     ("/projects/autorivio/", "/assets/projects/autorivio.png", "AutoRivio",
      "Find the likely cause, follow the repair guide, run the shop. For mechanics, repair shops, and car owners.",
      [("live", "Live"), ("", "iPhone, iPad & Mac", AUTORIVIO_IOS)], "app"),
-    ("/projects/tucson-appliance/", "/assets/projects/taz-repair.png", "TAZ Repair",
-     "Request a washer, fridge, or oven repair in Tucson. Quotes, chat, and job status in one app.",
-     [("live", "Live"), ("", "iOS", TAZ_IOS)], "app"),
     ("/projects/ownerlot/", "/assets/projects/ownerlot.svg", "OwnerLot",
      "Private-owner car marketplace. List a vehicle, chat with buyers, keep the deal on the lot.",
      [("live", "Live"), ("", "iOS", OWNERLOT_IOS)], "app"),
@@ -227,15 +223,17 @@ PROJECTS = [
 ]
 # Hidden on 2026-12-25 at the owner's request: Sudoku Ink, Outflow, Invoice Sender. Their pages stay
 # reachable (200, noindex) because other listings may link to them; see hidden=True below.
+# TAZ Repair is out of the catalog for good (owner's decision, 2026-12-25). Do not add it back to this list
+# or link to it from any page: its page is standalone and must not lead to the studio or the About page.
 
 # Counters on the home, projects and about pages come from the list above, so they cannot go stale.
 TITLES = len(PROJECTS)
 TITLES_LIVE = sum(1 for p in PROJECTS if p[4][0][0] == "live")
-TITLES_WORD = {12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen"}.get(TITLES, str(TITLES))
+TITLES_WORD = {11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen"}.get(TITLES, str(TITLES))
 
 # Short names for the moving strip on the home page, in catalog order. One per title.
 TICKER = ["Print Empire", "Tire Empire", "Till", "Suds &amp; Pegs", "Moonlit Owls", "Cozy Stays", "Synapse", "Nook Sort",
-          "CrewTurn", "AutoRivio", "TAZ Repair", "OwnerLot", "Nail Paradise Master"]
+          "CrewTurn", "AutoRivio", "OwnerLot", "Nail Paradise Master"]
 assert len(TICKER) == TITLES, "TICKER must list every catalog title once"
 TICKER_ROW = "".join(f"<span>{n}</span>" for n in TICKER)
 
@@ -261,7 +259,7 @@ def software_ld(name, desc, url, app_id=None, category="Game", os_name="iOS"):
 page(
     "/",
     "Huk Interactive — Game and App Studio",
-    "Huk Interactive is an independent game and app studio in Ukraine. Games: Tire Empire, Till, Cozy Stays, Synapse. Apps: CrewTurn, AutoRivio, OwnerLot, TAZ Repair.",
+    "Huk Interactive is an independent game and app studio in Ukraine. Games: Tire Empire, Till, Cozy Stays, Synapse. Apps: CrewTurn, AutoRivio, OwnerLot.",
     f"""
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
@@ -313,7 +311,7 @@ page(
         <h2>A studio that ships both play and product.</h2>
         <div class="feature-grid" style="margin-top:28px">
           <article class="card" data-reveal><div class="icon">▶</div><h3>Mobile game development</h3><p>Idle factories, cashier arcade, cozy sorts, and calm logic puzzles. Tight loops, readable juice, store-ready builds.</p></article>
-          <article class="card" data-reveal><div class="icon">⌂</div><h3>Apps for real work</h3><p>Rentals, auto repair shops, private car sales, appliance repair, and a nail studio’s bookings — tools with a game-studio finish.</p></article>
+          <article class="card" data-reveal><div class="icon">⌂</div><h3>Apps for real work</h3><p>Rentals, auto repair shops, private car sales, and a nail studio’s bookings — tools with a game-studio finish.</p></article>
           <article class="card" data-reveal><div class="icon">✦</div><h3>Art, UI, and feel</h3><p>Icons you can read at thumb size. Menus that stay alive. The first ten seconds have to feel like a hit.</p></article>
           <article class="card" data-reveal><div class="icon">◎</div><h3>Live ops and ads</h3><p>AdMob, rewarded ads, IAP, and retention experiments. Monetization is part of the design, not a sticker.</p></article>
         </div>
@@ -359,7 +357,7 @@ page(
 page(
     "/projects/",
     "Projects — Huk Interactive",
-    "All Huk Interactive games and apps: Print Empire, Tire Empire, Till, Cozy Stays, Synapse, CrewTurn, AutoRivio, OwnerLot, TAZ Repair and more.",
+    "All Huk Interactive games and apps: Print Empire, Tire Empire, Till, Cozy Stays, Synapse, CrewTurn, AutoRivio, OwnerLot and more.",
     f"""
     <section class="page-hero">
       <div class="container">
@@ -1070,7 +1068,7 @@ project_page(
     hidden=True,
 )
 
-# --- Shared helpers for app pages added on 2026-12-25 (Synapse, AutoRivio, Nail Paradise Master, TAZ Repair) ---
+# --- Shared helpers for app pages added on 2026-12-25 (Synapse, AutoRivio, Nail Paradise Master) ---
 def store_button(url, label):
     return f'<a class="btn btn-primary" href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>'
 
@@ -1312,22 +1310,43 @@ project_page(
     ),
 )
 
-# --- TAZ Repair (called Tucson Appliance Repair before; the address stays because the App Store and other sites may link to it) ---
-TAZ_LEAD = ("TAZ Repair is an iPhone and iPad app for requesting appliance repair in Tucson, Arizona. "
-            "Send photos and your address, get a quote, and follow the job until the machine works again.")
-TAZ_SHOTS = [
-    ("/assets/projects/taz-repair/screen-1.webp", "New request: pick the appliance, describe the problem, add photos and an address."),
-    ("/assets/projects/taz-repair/screen-2.webp", "List of repairs: a dishwasher quote to review, an invoice for a refrigerator and a washer request in progress."),
-    ("/assets/projects/taz-repair/screen-3.webp", "A repair quote with what is included, and buttons to accept or decline."),
-]
-
-project_page(
-    "tucson-appliance",
-    "TAZ Repair",
-    "/assets/projects/taz-repair.png",
-    [("live", "Live on the App Store"), ("", "iPhone & iPad", TAZ_IOS), ("", "Appliance repair")],
-    TAZ_LEAD,
-    f"""
+# --- TAZ Repair: standalone page, not part of the catalog (owner's decision, 2026-12-25) ---
+# The address stays because other places may link to it. The page has no studio header, footer, menu, e-mail,
+# structured data, social tags or scripts, and no page of the site links to it. Keep it that way.
+TAZ_TITLE = "TAZ Repair — Appliance Repair App for Tucson, AZ"
+TAZ_DESCRIPTION = ("TAZ Repair is an iPhone and iPad app for washer, dryer, refrigerator, dishwasher and oven repair "
+                   "in Tucson, AZ. Send photos, get a quote, follow the job.")
+TAZ_SITE = "https://tucson-appliance-huk.web.app"
+taz_out = ROOT / "projects/tucson-appliance/index.html"
+taz_out.parent.mkdir(parents=True, exist_ok=True)
+taz_out.write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{TAZ_TITLE}</title>
+  <meta name="description" content="{TAZ_DESCRIPTION}" />
+  <meta name="robots" content="noindex,follow" />
+  <link rel="icon" href="/assets/projects/taz-repair.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/projects/taz-repair.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261225b" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="project-hero">
+          <img src="/assets/projects/taz-repair.png" alt="TAZ Repair icon" width="140" height="140" />
+          <div>
+            <h1>TAZ Repair</h1>
+            <p class="lead">TAZ Repair is an iPhone and iPad app for requesting appliance repair in Tucson, Arizona. Send photos and your address, get a quote, and follow the job until the machine works again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
         <h2>How it works</h2>
         <ul>
           <li><b>Request.</b> Pick a washer, dryer, refrigerator, freezer, dishwasher, oven, range or cooktop, describe the problem and add photos.</li>
@@ -1338,20 +1357,15 @@ project_page(
         <h2>Where it works</h2>
         <p>Tucson and nearby Pima County, including Oro Valley, Marana, Sahuarita, Vail and Green Valley. The app accepts requests only from the ZIP codes the shop serves.</p>
         <p>Free, for iOS and iPadOS 17 or later, in English, Spanish and 10 more languages. Not a licensed contractor.</p>
-        <h2>Screenshots</h2>
-        <p>The names, addresses and prices in the screenshots are examples.</p>
-        {shots_html(TAZ_SHOTS)}
-        <p>{store_button(TAZ_IOS, "Download TAZ Repair on the App Store")}</p>
-        <p><a href="https://tucson-appliance-huk.web.app/support">Support</a> · <a href="https://tucson-appliance-huk.web.app/privacy">Privacy Policy</a> · <a href="https://tucson-appliance-huk.web.app/terms">Terms</a></p>
-    """,
-    extra_links=store_button(TAZ_IOS, "Get it on the App Store"),
-    title="TAZ Repair — Appliance Repair App for Tucson, AZ",
-    description="TAZ Repair is an iPhone and iPad app for washer, dryer, refrigerator, dishwasher and oven repair in Tucson, AZ. Send photos, get a quote, follow the job.",
-    ld=app_ld(
-        "tucson-appliance", "TAZ Repair", TAZ_LEAD, TAZ_IOS, "LifestyleApplication",
-        "iOS 17.0 or later, iPadOS 17.0 or later", "/assets/projects/taz-repair.png", TAZ_SHOTS,
-    ),
-)
+        <h2>Support and policies</h2>
+        <p><a href="{TAZ_SITE}/support">Support</a> · <a href="{TAZ_SITE}/privacy">Privacy Policy</a> · <a href="{TAZ_SITE}/terms">Terms</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+""", encoding="utf-8")
+print("wrote", taz_out.relative_to(ROOT))
 
 project_page(
     "ownerlot",
@@ -1414,7 +1428,7 @@ page(
       <div class="container">
         <p class="breadcrumbs"><a href="/">Home</a> / About</p>
         <h1>A small studio that still ships.</h1>
-        <p class="lead">Three people in Ukraine. {TITLES_WORD} titles in the catalog — idle factories, cozy puzzles, and tools for rentals, car repair, private car sales, appliance repair, and a nail studio.</p>
+        <p class="lead">Three people in Ukraine. {TITLES_WORD} titles in the catalog — idle factories, cozy puzzles, and tools for rentals, car repair, private car sales, and a nail studio.</p>
       </div>
     </section>
     <section>
@@ -1583,7 +1597,7 @@ page(
         <p>For Google’s own controls, see <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies in advertising</a>. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
 
         <h2>3. Our games and apps</h2>
-        <p>Most of our games have no account and keep progress on your device. Apps with an account or a team, such as CrewTurn, AutoRivio and TAZ Repair, also store data on servers, as their own policies describe. Some games, such as Till: Make Change, Nook Sort, Suds &amp; Pegs, Moonlit Owls, Cozy Stays and Synapse, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/projects/moonlit-owls/privacy/">Moonlit Owls</a>, <a href="/projects/cozy-stays/privacy/">Cozy Stays</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. Policies on other addresses: <a href="https://crewturn.hukinteractive.com/privacy/">CrewTurn</a>, <a href="https://autorivio.com/privacy">AutoRivio</a>, <a href="https://tucson-appliance-huk.web.app/privacy">TAZ Repair</a>, <a href="https://nailparadisestudio.com/privacy/">Nail Paradise Master</a>. Each App Store listing also shows the app’s privacy details.</p>
+        <p>Most of our games have no account and keep progress on your device. Apps with an account or a team, such as CrewTurn and AutoRivio, also store data on servers, as their own policies describe. Some games, such as Till: Make Change, Nook Sort, Suds &amp; Pegs, Moonlit Owls, Cozy Stays and Synapse, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/projects/moonlit-owls/privacy/">Moonlit Owls</a>, <a href="/projects/cozy-stays/privacy/">Cozy Stays</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. Policies on other addresses: <a href="https://crewturn.hukinteractive.com/privacy/">CrewTurn</a>, <a href="https://autorivio.com/privacy">AutoRivio</a>, <a href="https://nailparadisestudio.com/privacy/">Nail Paradise Master</a>. Each App Store listing also shows the app’s privacy details.</p>
 
         <h2>4. Who processes data for us (subprocessors)</h2>
         <ul>
@@ -1790,7 +1804,6 @@ urls = [
     "/projects/synapse/",
     "/projects/crewturn/",
     "/projects/autorivio/",
-    "/projects/tucson-appliance/",
     "/projects/ownerlot/",
     "/projects/nail-paradise-master/",
     "/about/",
@@ -1811,7 +1824,7 @@ LASTMOD = {
     "/projects/till/": "2026-12-21",
     **dict.fromkeys(["/", "/projects/", "/projects/cozy-stays/", "/projects/cozy-stays/privacy/", "/projects/print-empire/",
                      "/projects/tire-empire/", "/projects/moonlit-owls/", "/projects/ownerlot/", "/about/", "/privacy/",
-                     "/projects/synapse/", "/projects/autorivio/", "/projects/nail-paradise-master/", "/projects/tucson-appliance/",
+                     "/projects/synapse/", "/projects/autorivio/", "/projects/nail-paradise-master/",
                      "/synapse/", "/synapse/privacy/"], "2026-12-25"),
 }
 for u in urls:
