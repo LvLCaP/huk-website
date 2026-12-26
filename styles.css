@@ -415,6 +415,11 @@ h2 {
   flex-direction: column;
 }
 
+/* The display above would beat the hidden attribute that the catalog filter sets. */
+.project-card[hidden] {
+  display: none;
+}
+
 .project-card .thumb {
   height: 188px;
   display: grid;

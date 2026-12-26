@@ -60,7 +60,7 @@ def page(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261221" />
+  <link rel="stylesheet" href="/styles.css?v=20261225" />
   <script src="/consent.js?v=20261209"></script>
   <script type="application/ld+json">
   [{{
@@ -173,14 +173,19 @@ def project_card(href, img, name, blurb, pills, kind="game"):
 
 TILL_IOS = "https://apps.apple.com/us/app/id6801702190"
 NOOK_IOS = "https://apps.apple.com/us/app/id6801847990"
+COZY_IOS = "https://apps.apple.com/us/app/id6837149822"
+OWLS_IOS = "https://apps.apple.com/us/app/id6847658247"
+TIRE_IOS = "https://apps.apple.com/us/app/id6809634550"
+PRINT_MAC = "https://apps.apple.com/us/app/id6845309687"
+OWNERLOT_IOS = "https://apps.apple.com/us/app/id6809220709"
 
 PROJECTS = [
     ("/projects/print-empire/", "/assets/projects/print-empire.png", "Print Empire: 3D Print Tycoon",
      "First-person 3D printing business sim. From an abandoned flat to your own factory.",
-     [("review", "Coming to the Mac App Store"), ("", "macOS")], "game"),
+     [("live", "Live"), ("", "macOS", PRINT_MAC)], "game"),
     ("/projects/tire-empire/", "/assets/projects/tire-empire.png", "Tire Empire Idle Factory",
      "Idle tire plant. Build the line, stack the rubber, grow the factory.",
-     [("ship", "Preparing for App Store"), ("", "iOS")], "game"),
+     [("live", "Live"), ("", "iOS", TIRE_IOS)], "game"),
     ("/projects/till/", "/assets/projects/till.png", "Till: Make Change",
      "Cashier game for practicing counting change. Make exact change before the customer walks.",
      [("live", "Live"), ("", "iOS", TILL_IOS)], "game"),
@@ -189,7 +194,10 @@ PROJECTS = [
      [("review", "Coming to the App Store"), ("", "iOS")], "game"),
     ("/projects/moonlit-owls/", "/assets/projects/moonlit-owls.png", "Moonlit Owls",
      "Calm logic puzzle. Seat one owl in every row, column and grove. No timer, no lives, honest hints.",
-     [("review", "Coming to the App Store"), ("", "iOS")], "game"),
+     [("live", "Live"), ("", "iOS", OWLS_IOS)], "game"),
+    ("/projects/cozy-stays/", "/assets/projects/cozy-stays.png", "Cozy Stays",
+     "Idle rental tycoon. Host guests on your couch, keep it clean, grow to a private island.",
+     [("live", "Live"), ("", "iOS", COZY_IOS)], "game"),
     ("/projects/nook-sort/", "/assets/projects/nook.png", "Nook Sort",
      "Cozy book-sorting puzzle. Fill a shelf, lock the color, keep the shop.",
      [("live", "Live"), ("", "iOS", NOOK_IOS)], "game"),
@@ -204,7 +212,7 @@ PROJECTS = [
      [("live", "Live"), ("", "iOS")], "app"),
     ("/projects/ownerlot/", "/assets/projects/ownerlot.svg", "OwnerLot",
      "Private-owner car marketplace. List a vehicle, chat with buyers, keep the deal on the lot.",
-     [("review", "Waiting for review"), ("", "iOS")], "app"),
+     [("live", "Live"), ("", "iOS", OWNERLOT_IOS)], "app"),
     ("/projects/outflow/", "/assets/projects/outflow.png", "Outflow: Subscription Tracker",
      "See what leaves the account every month. Recurring bills, one floor number.",
      [("review", "Waiting for review"), ("", "iOS")], "app"),
@@ -212,6 +220,11 @@ PROJECTS = [
      "Write an invoice, send it, get paid. Built for freelancers who hate extra tabs.",
      [("review", "Waiting for review"), ("", "iOS")], "app"),
 ]
+
+# Counters on the home, projects and about pages come from the list above, so they cannot go stale.
+TITLES = len(PROJECTS)
+TITLES_LIVE = sum(1 for p in PROJECTS if p[4][0][0] == "live")
+TITLES_WORD = {12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen"}.get(TITLES, str(TITLES))
 
 
 def software_ld(name, desc, url, app_id=None, category="Game", os_name="iOS"):
@@ -235,12 +248,12 @@ def software_ld(name, desc, url, app_id=None, category="Game", os_name="iOS"):
 page(
     "/",
     "Huk Interactive — Game and App Studio",
-    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Suds & Pegs, Moonlit Owls, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Suds & Pegs, Moonlit Owls, Cozy Stays, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Moonlit Owls</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Moonlit Owls</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Moonlit Owls</span><span>Cozy Stays</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Moonlit Owls</span><span>Cozy Stays</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
       </div>
     </div>
     <section class="hero" id="home">
@@ -254,8 +267,8 @@ page(
             <a class="btn btn-ghost" href="/projects/tire-empire/">Tire Empire</a>
           </div>
           <div class="metrics">
-            <div><strong data-count="9">9</strong>titles in App Store Connect</div>
-            <div><strong data-count="4">4</strong>ready for the store</div>
+            <div><strong data-count="{TITLES}">{TITLES}</strong>titles in the catalog</div>
+            <div><strong data-count="{TITLES_LIVE}">{TITLES_LIVE}</strong>live on the App Store</div>
             <div><strong>2026</strong>shipping year</div>
           </div>
         </div>
@@ -273,7 +286,7 @@ page(
         <div>
           <p class="section-kicker">Now shipping</p>
           <h2>Tire Empire Idle Factory</h2>
-          <p class="muted">The plant is in App Store Connect — preparing for submission.</p>
+          <p class="muted">Live on the App Store for iPhone and iPad as Otto’s Tire Empire.</p>
         </div>
         <div class="hero-actions" style="margin:0">
           <a class="btn btn-primary" href="/projects/tire-empire/">See the game</a>
@@ -299,7 +312,7 @@ page(
         <div class="section-head">
           <div>
             <p class="section-kicker">Now in production</p>
-            <h2>Nine titles. One studio.</h2>
+            <h2>{TITLES_WORD} titles. One studio.</h2>
           </div>
           <a class="btn btn-ghost" href="/projects/">All projects</a>
         </div>
@@ -333,15 +346,15 @@ page(
 page(
     "/projects/",
     "Projects — Huk Interactive",
-    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Suds & Pegs, Moonlit Owls, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Suds & Pegs, Moonlit Owls, Cozy Stays, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
     f"""
     <section class="page-hero">
       <div class="container">
         <p class="breadcrumbs"><a href="/">Home</a> / Projects</p>
         <h1>The board</h1>
-        <p class="lead">Everything in App Store Connect right now — games you can play in a minute, and tools that keep a business moving.</p>
+        <p class="lead">The Huk Interactive catalog — games you can play in a minute, and tools that keep a business moving.</p>
         <div class="filter-bar" role="group" aria-label="Filter projects">
-          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All 9</button>
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All {TITLES}</button>
           <button type="button" class="filter-chip" data-filter="game" aria-pressed="false">Games</button>
           <button type="button" class="filter-chip" data-filter="app" aria-pressed="false">Apps</button>
         </div>
@@ -545,6 +558,200 @@ project_page(
     ld=till_ld,
 )
 
+# --- Cozy Stays: Host Tycoon (facts checked against the 1.0.0 code and the App Store listing) ---
+COZY_URL = f"{SITE}/projects/cozy-stays/"
+COZY_APP_STORE = "https://apps.apple.com/app/id6837149822"
+COZY_UPDATED = ("2026-12-25", "December 25, 2026")
+COZY_LANGS = "English, French, German, Italian, Japanese, Portuguese (Brazil), Russian, Spanish and Ukrainian"
+COZY_LEAD = ("Cozy Stays is an idle tycoon game for iPhone and iPad about running vacation rentals. "
+             "Start with the couch in your living room, host guests, clean up after them, "
+             "and work your way up to cabins, beach houses and a private island.")
+COZY_SHOTS = [
+    ("/assets/projects/cozy-stays/screen-1.webp", "My Homes tab: a pool villa, beach house, loft and forest cabin with guests staying, cleaning in progress and buttons for decor and hiring."),
+    ("/assets/projects/cozy-stays/screen-2.webp", "Market tab: the list of properties to buy, from the living-room couch to the pool villa, with prices in coins."),
+    ("/assets/projects/cozy-stays/screen-3.webp", "While you were away screen: coins earned by cleaners and guests, with the Collect button."),
+    ("/assets/projects/cozy-stays/screen-4.webp", "Daily bonus ready to claim and a double income boost running."),
+]
+# (question, answer as plain text). Both lists feed the visible page and the FAQPage JSON-LD.
+COZY_SUPPORT = [
+    ("I bought Remove Ads, the Starter Pack or VIP Host and it is missing. What should I do?",
+     "Open Shop in the game and tap Restore purchases. Use the Apple Account you bought it with. This brings back Remove Ads, the Starter Pack and VIP Host on a new device or after you reinstall the game."),
+    ("My gem pack did not arrive. What should I do?",
+     f"Close the game, connect to the internet and open it again: an unfinished purchase is delivered at launch. If the gems are still missing, email {EMAIL} with the date of the purchase. Restore purchases does not bring back gem packs, because gems are spent in the game."),
+    ("How do I remove the ads?",
+     "Buy Remove Ads, the Starter Pack or VIP Host in Shop. Any one of them turns off the banner and the full-screen ads. Reward videos stay available because you choose when to watch them."),
+    ("Where is my progress saved?",
+     "Only on your iPhone or iPad. The game has no account and no cloud save, so progress does not move between devices. Deleting the app deletes your progress."),
+    ("How do I change my ad consent or tracking permission?",
+     "Where ad consent is required, such as the EEA, the UK and Switzerland, open Shop in the game and tap Privacy settings. If you do not see that button, your region does not require it. Tracking permission is in the Settings app of your device, under Privacy & Security → Tracking."),
+    ("How do I get a refund or report a problem?",
+     f"App Store refunds are handled by Apple at reportaproblem.apple.com. For anything else, email {EMAIL} with your device, iOS version and what happened."),
+]
+COZY_FAQ = [
+    ("What is Cozy Stays?",
+     "Cozy Stays: Host Tycoon is an idle tycoon game for iPhone and iPad about running vacation rentals. You host guests, clean after each stay, upgrade the decor and buy more properties. It is made by Huk Interactive, a small independent studio from Ukraine."),
+    ("Which properties can I buy?",
+     "There are nine. The living-room couch and the cozy room are open from the start. The downtown studio opens at level 3, the forest cabin at level 5, the loft with a view at level 8, the beach house at level 11, the pool villa at level 15 and the private island at level 20. The luxury yacht costs 120 gems and has no level requirement."),
+    ("Do I earn while the game is closed?",
+     "Yes, from properties that have a cleaner. They earn at half the usual rate while you are away, for up to 3 hours, or up to 12 hours with VIP Host. When you come back, tap Collect before you close the game again, so the coins reach your balance."),
+    ("Does Cozy Stays work offline?",
+     "Yes. Your homes, guests and progress work without an internet connection. Ads, video rewards and purchases need a connection."),
+    ("Does Cozy Stays have ads?",
+     "Yes, from Google AdMob. There is a banner at the bottom of the screen. A full-screen ad can appear after you buy a property or hire a cleaner: on every third such moment at most, not in the first three minutes after launch, and more than three minutes apart. Reward videos are optional and give double income for 5 minutes, free coins or double the coins earned while you were away."),
+    ("What can I buy in Cozy Stays?",
+     "All purchases are optional, and none is a subscription. US prices: Remove Ads $2.99; Starter Pack $1.99 (150 gems, 5,000 coins and no ads); VIP Host $7.99 (1.5 times the income, up to 12 hours of offline earnings and no ads); 80 gems $0.99; 450 gems $4.99; 1,200 gems $9.99. “No ads” means no banner and no full-screen ads. The App Store shows the price in your currency, and Apple processes every purchase."),
+    ("What are gems for?",
+     "One gem finishes a stay or a cleaning at once. Five gems double your income for 10 minutes. The luxury yacht costs 120 gems. You start with 10 gems and get more from level-ups, the daily bonus and gem packs."),
+    ("Is Cozy Stays suitable for kids?",
+     "Cozy Stays is rated 4+ on the App Store, but it is not made for children under 13. It shows ads and offers in-app purchases, so younger children should play with a parent nearby."),
+    ("Which devices and languages does Cozy Stays support?",
+     f"iPhone and iPad with iOS or iPadOS 17 or later. Languages: {COZY_LANGS}."),
+]
+
+
+def cozy_qa_html(items):
+    out = []
+    for q, a in items:
+        a = _esc(a)
+        a = a.replace(EMAIL, f'<a href="mailto:{EMAIL}?subject=Cozy%20Stays%20support">{EMAIL}</a>')
+        a = a.replace("reportaproblem.apple.com", '<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>')
+        out.append(f"\n        <h3>{_esc(q)}</h3>\n        <p>{a}</p>")
+    return "".join(out)
+
+
+cozy_shots_html = "".join(
+    f'\n          <figure><img src="{src}" alt="{_esc(alt)}" width="440" height="956" loading="lazy" decoding="async" /></figure>'
+    for src, alt in COZY_SHOTS
+)
+
+cozy_ld = _json.dumps([
+    {
+        "@context": "https://schema.org",
+        "@type": ["SoftwareApplication", "VideoGame"],
+        "@id": f"{COZY_URL}#app",
+        "name": "Cozy Stays: Host Tycoon",
+        "alternateName": "Cozy Stays",
+        "description": COZY_LEAD,
+        "url": COZY_URL,
+        "sameAs": [COZY_APP_STORE],
+        "installUrl": COZY_APP_STORE,
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Idle tycoon game",
+        "genre": ["Simulation", "Casual"],
+        "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
+        "gamePlatform": ["iPhone", "iPad"],
+        "playMode": "SinglePlayer",
+        "contentRating": "4+",
+        "inLanguage": ["en", "fr", "de", "it", "ja", "pt-BR", "ru", "es", "uk"],
+        "image": f"{SITE}/assets/projects/cozy-stays.png",
+        "screenshot": [f"{SITE}{src}" for src, _ in COZY_SHOTS],
+        "author": {"@id": f"{SITE}/#organization"},
+        "publisher": {"@id": f"{SITE}/#organization"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": COZY_APP_STORE, "availability": "https://schema.org/InStock"},
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": f"{COZY_URL}#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in COZY_SUPPORT + COZY_FAQ
+        ],
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Projects", "item": f"{SITE}/projects/"},
+            {"@type": "ListItem", "position": 3, "name": "Cozy Stays: Host Tycoon", "item": COZY_URL},
+        ],
+    },
+], ensure_ascii=False)[1:-1]  # page() wraps everything in one JSON-LD array
+
+project_page(
+    "cozy-stays",
+    "Cozy Stays: Host Tycoon",
+    "/assets/projects/cozy-stays.png",
+    [("live", "Live on the App Store"), ("", "iPhone & iPad", COZY_APP_STORE), ("", "Idle tycoon")],
+    COZY_LEAD,
+    f"""
+        <h2>At a glance</h2>
+        <ul>
+          <li><b>What it is:</b> an idle tycoon game about vacation rentals.</li>
+          <li><b>Devices:</b> iPhone and iPad, iOS and iPadOS 17 or later.</li>
+          <li><b>Price:</b> free download with ads and optional in-app purchases. No subscription.</li>
+          <li><b>Age rating:</b> 4+ on the App Store.</li>
+          <li><b>Languages:</b> {COZY_LANGS}.</li>
+          <li><b>Offline:</b> works without an internet connection.</li>
+          <li><b>Account:</b> none. Progress stays on your device.</li>
+          <li><b>Developer:</b> Huk Interactive (App Store seller name: Vitalii Huk).</li>
+        </ul>
+        <h2>How it plays</h2>
+        <p>You start with a living-room couch, 50 coins and 10 gems. Guests check in on their own and pay when they leave. Then the place needs cleaning before the next guest can book.</p>
+        <ul>
+          <li><b>Clean or hire.</b> Tap to clean after each stay, or hire a cleaner for that property and it runs by itself.</li>
+          <li><b>Upgrade the decor.</b> Better decor raises the payout and helps you earn higher ratings from the in-game guests. A higher rating brings the next booking sooner.</li>
+          <li><b>Buy more homes.</b> Nine properties, from the couch to a private island and a luxury yacht. You can own several of the same kind.</li>
+          <li><b>Step away.</b> Properties with a cleaner keep earning at half rate for up to 3 hours while the game is closed.</li>
+          <li><b>Come back.</b> A daily bonus gives coins and gems, with 15 gems on day seven of a streak. Boosts double your income for a few minutes.</li>
+        </ul>
+        <h2>Screenshots</h2>
+        <div class="shots">{cozy_shots_html}
+        </div>
+        <p><a class="btn btn-primary" href="{COZY_APP_STORE}" target="_blank" rel="noopener noreferrer">Download Cozy Stays on the App Store</a></p>
+        <h2 id="support">Support</h2>
+        <p>Email <a href="mailto:{EMAIL}?subject=Cozy%20Stays%20support">{EMAIL}</a> with your device, iOS version and what happened. We answer within a few days.</p>{cozy_qa_html(COZY_SUPPORT)}
+        <h2 id="faq">Frequently asked questions</h2>{cozy_qa_html(COZY_FAQ)}
+        <p><a href="/projects/cozy-stays/privacy/">Cozy Stays Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+        <p class="breadcrumbs">Page updated <time datetime="{COZY_UPDATED[0]}">{COZY_UPDATED[1]}</time>.</p>
+    """,
+    app_id="6837149822",
+    extra_links=f'<a class="btn btn-primary" href="{COZY_APP_STORE}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
+    title="Cozy Stays: Host Tycoon — Idle Vacation Rental Game",
+    description="Cozy Stays is an idle tycoon game for iPhone and iPad: host guests, clean, upgrade and grow from one couch to a private island. Support and FAQ.",
+    ld=cozy_ld,
+)
+
+page(
+    "/projects/cozy-stays/privacy/",
+    "Cozy Stays Privacy Policy — Huk Interactive",
+    "Cozy Stays has no accounts and no servers of its own. Progress stays on your device. Ads come from Google AdMob, with your consent where it is required.",
+    f"""
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / <a href="/projects/cozy-stays/">Cozy Stays</a> / Privacy</p>
+        <h1>Cozy Stays Privacy Policy</h1>
+        <p class="lead">Last updated {COZY_UPDATED[1]}</p>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
+        <h2>Summary</h2>
+        <p>Cozy Stays: Host Tycoon is a game for iPhone and iPad by Huk Interactive (App Store seller name: Vitalii Huk). It has no accounts, no sign-in and no servers of its own. We do not collect your name, email, contacts, photos or any other personal data. Google receives data from the game to show and measure ads through Google AdMob, and Apple processes purchases.</p>
+        <h2>Data stored on your device</h2>
+        <p>Your coins, gems, level, properties, boosts, daily bonus and unlocked purchases are saved on your device only. We cannot see them. Deleting the app removes all game data.</p>
+        <h2>Ads (Google AdMob)</h2>
+        <p>The game shows a banner, full-screen ads and optional reward videos from Google AdMob. Remove Ads, the Starter Pack and VIP Host turn off the banner and the full-screen ads. Reward videos stay available, and you choose whether to watch them.</p>
+        <p>Google may collect and process device identifiers (the advertising identifier, IDFA, only if you allow tracking), your IP address, coarse location, how you interact with ads, and diagnostics. Google uses this data to serve, measure and personalise ads and to prevent fraud.</p>
+        <ul>
+          <li><strong>Consent.</strong> In the EEA, the UK and Switzerland the game asks for your consent through Google's consent message before personalised ads are shown. You can change your choice at any time in the game: Shop → Privacy settings.</li>
+          <li><strong>Tracking.</strong> The game asks for your permission through Apple's App Tracking Transparency. If you decline, the advertising identifier is not shared. You can change this in the Settings app of your device: Privacy &amp; Security → Tracking.</li>
+        </ul>
+        <p>Google describes its use of this data in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a> and in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+        <h2>Purchases</h2>
+        <p>Apple processes all purchases. We never receive your payment details. The game only asks Apple's StoreKit which purchases were made with your Apple Account. Apple's privacy policy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+        <h2>Children</h2>
+        <p>The game is not directed at children under 13, and we do not knowingly collect personal information from children. If you believe a child's data was collected through ads in the game, contact us and we will help you make a request to Google.</p>
+        <h2>Your rights</h2>
+        <p>We hold no personal data from the game, so there is nothing for us to export or delete. If you email us, that message is covered by the <a href="/privacy/">studio privacy policy</a>. For data that Google processes for ads, use Privacy settings in the game where available, your device's tracking settings and <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google's My Ad Center</a>.</p>
+        <h2>Changes and contact</h2>
+        <p>If this policy changes, the new version will be posted here with a new date. Questions: <a href="mailto:{EMAIL}?subject=Cozy%20Stays%20privacy">{EMAIL}</a>. Help with the game: <a href="/projects/cozy-stays/#support">Cozy Stays support</a>.</p>
+      </div>
+    </section>
+    """,
+    active="projects",
+)
+
 project_page(
     "nook-sort",
     "Nook Sort",
@@ -608,14 +815,16 @@ project_page(
     "print-empire",
     "Print Empire: 3D Print Tycoon",
     "/assets/projects/print-empire.png",
-    [("review", "Coming to the Mac App Store"), ("", "macOS"), ("", "Simulation")],
+    [("live", "Live on the Mac App Store"), ("", "macOS", PRINT_MAC), ("", "Simulation")],
     "A first-person business sim about 3D printing. Start in an abandoned flat with $200 and one spool of plastic, finish with a factory.",
     """
         <p>Clear the trash, buy a second-hand printer, pick a model and watch it print layer by layer. Take the print off the bed, pack every box by hand and sell from the shelf or ship bulk orders before the deadline. Chase daily trends, keep your rating up, service worn nozzles, hire packers, operators, sales managers and technicians, take a bank loan when you need to move fast.</p>
         <h2>Six properties</h2>
         <p>Abandoned flat, renovated flat, house with garage, office, a street storefront with walk-in customers, and a factory. Five printers, ten models, upgrades from a filament dryer to a packing conveyor, a top-down manager view, a day and night cycle, achievements and three save slots. English and Russian.</p>
     """ + PE_FAQ,
+    app_id="6845309687",
     category="GameApplication",
+    extra_links=f'<a class="btn btn-primary" href="{PRINT_MAC}" target="_blank" rel="noopener noreferrer">Get it on the Mac App Store</a>',
     os_name="macOS",
 )
 
@@ -754,7 +963,7 @@ project_page(
     "moonlit-owls",
     "Moonlit Owls: Calm Logic Puzzle",
     "/assets/projects/moonlit-owls.png",
-    [("review", "Coming to the App Store"), ("", "iOS"), ("", "Puzzle")],
+    [("live", "Live on the App Store"), ("", "iOS", OWLS_IOS), ("", "Puzzle")],
     "A calm logic puzzle for iPhone and iPad. Seat one owl in every row, every column and every grove, and keep the owls from touching.",
     """
         <p>Moonlit Owls is our logic puzzle. The board is a grove split into colored areas. Place one owl in every row, every column and every area, and no two owls may touch, not even at a corner. Mark the squares you have ruled out with a cross, or drag across them. There is no timer and no lives: think as long as you like.</p>
@@ -769,7 +978,9 @@ project_page(
           <li>English, Ukrainian, Russian, Spanish, German, French and Brazilian Portuguese.</li>
         </ul>
     """ + MO_FAQ,
+    app_id="6847658247",
     category="GameApplication",
+    extra_links=f'<a class="btn btn-primary" href="{OWLS_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
 )
 
 page(
@@ -816,12 +1027,14 @@ project_page(
     "tire-empire",
     "Tire Empire Idle Factory",
     "/assets/projects/tire-empire.png",
-    [("ship", "Preparing for App Store"), ("", "iOS")],
+    [("live", "Live on the App Store"), ("", "iOS", TIRE_IOS)],
     "An idle tire factory. Build the plant, keep the line moving, and grow the empire.",
     """
         <p>Tire Empire Idle Factory is our factory tycoon: you run a tire plant, buy machines, stack rubber, and try not to stall the line. The loop is idle on purpose — leave, come back, the plant should have moved.</p>
-        <p>The iOS 1.0 build is in App Store Connect, preparing for submission.</p>
+        <p>The game is live on the App Store for iPhone and iPad under the name Otto’s Tire Empire.</p>
     """,
+    app_id="6809634550",
+    extra_links=f'<a class="btn btn-primary" href="{TIRE_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
 )
 
 project_page(
@@ -861,7 +1074,7 @@ project_page(
     "ownerlot",
     "OwnerLot",
     "/assets/projects/ownerlot.svg",
-    [("review", "Waiting for review"), ("", "iOS"), ("", "App")],
+    [("live", "Live on the App Store"), ("", "iOS", OWNERLOT_IOS), ("", "App")],
     "A marketplace for private car owners. List a vehicle, talk to buyers, keep the deal on the lot.",
     """
         <p>OwnerLot is for people selling their own car. Photos, VIN, and the listing live on the OwnerLot account. Buyers message in the app. Saved cars sit in one list.</p>
@@ -871,8 +1084,10 @@ project_page(
           <li>Chat with a buyer without handing out a personal number first</li>
           <li>Save listings and come back</li>
         </ul>
-        <p>iOS 1.0 is waiting for App Store review.</p>
+        <p>OwnerLot is live on the App Store.</p>
     """,
+    app_id="6809220709",
+    extra_links=f'<a class="btn btn-primary" href="{OWNERLOT_IOS}" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>',
     category="LifestyleApplication",
 )
 
@@ -909,12 +1124,12 @@ page(
     "/about/",
     "About Huk Interactive",
     "Huk Interactive is a three-person studio in Ukraine making mobile games and apps. Meet the team and how we work.",
-    """
+    f"""
     <section class="page-hero">
       <div class="container">
         <p class="breadcrumbs"><a href="/">Home</a> / About</p>
         <h1>A small studio that still ships.</h1>
-        <p class="lead">Three people in Ukraine. Nine titles in App Store Connect this year — idle factories, cozy puzzles, and tools for rentals, cars, invoices, and a Tucson shop.</p>
+        <p class="lead">Three people in Ukraine. {TITLES_WORD} titles in the catalog — idle factories, cozy puzzles, and tools for rentals, cars, invoices, and a Tucson shop.</p>
       </div>
     </section>
     <section>
@@ -1059,7 +1274,7 @@ page(
       <div class="container prose">
         <p class="breadcrumbs"><a href="/">Home</a> / Privacy Policy</p>
         <h1>Privacy Policy</h1>
-        <p class="blog-meta">Effective December 9, 2026 · Previous version: August 16, 2026</p>
+        <p class="blog-meta">Effective December 25, 2026 · Previous version: December 9, 2026</p>
         <p>Huk Interactive (“we”, “our”, “us”) is an independent studio in Ukraine. We operate hukinteractive.com and publish digital games and apps. This policy explains what we collect on the website and in our games and apps, why, who helps us, how long we keep it, and how to reach us about your data.</p>
 
         <h2>1. Information we collect and why</h2>
@@ -1083,7 +1298,7 @@ page(
         <p>For Google’s own controls, see <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies in advertising</a>. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
 
         <h2>3. Our games and apps</h2>
-        <p>Most of our apps have no account and keep progress on your device. Some games, such as Till: Make Change, Nook Sort, Suds &amp; Pegs and Moonlit Owls, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/projects/moonlit-owls/privacy/">Moonlit Owls</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. CrewTurn’s policy is at <a href="https://crewturn.hukinteractive.com/privacy/">crewturn.hukinteractive.com/privacy</a>. Each App Store listing also shows the app’s privacy details.</p>
+        <p>Most of our apps have no account and keep progress on your device. Some games, such as Till: Make Change, Nook Sort, Suds &amp; Pegs, Moonlit Owls and Cozy Stays, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/projects/moonlit-owls/privacy/">Moonlit Owls</a>, <a href="/projects/cozy-stays/privacy/">Cozy Stays</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. CrewTurn’s policy is at <a href="https://crewturn.hukinteractive.com/privacy/">crewturn.hukinteractive.com/privacy</a>. Each App Store listing also shows the app’s privacy details.</p>
 
         <h2>4. Who processes data for us (subprocessors)</h2>
         <ul>
@@ -1285,6 +1500,8 @@ urls = [
     "/projects/suds-and-pegs/privacy/",
     "/projects/moonlit-owls/",
     "/projects/moonlit-owls/privacy/",
+    "/projects/cozy-stays/",
+    "/projects/cozy-stays/privacy/",
     "/projects/sudoku-ink/",
     "/projects/crewturn/",
     "/projects/tucson-appliance/",
@@ -1305,7 +1522,11 @@ urls = [
 ]
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 # lastmod only where the date of the last real content change is known.
-LASTMOD = {"/projects/till/": "2026-12-21"}
+LASTMOD = {
+    "/projects/till/": "2026-12-21",
+    **dict.fromkeys(["/", "/projects/", "/projects/cozy-stays/", "/projects/cozy-stays/privacy/", "/projects/print-empire/",
+                     "/projects/tire-empire/", "/projects/moonlit-owls/", "/projects/ownerlot/", "/about/", "/privacy/"], "2026-12-25"),
+}
 for u in urls:
     lm = f"<lastmod>{LASTMOD[u]}</lastmod>" if u in LASTMOD else ""
     sitemap.append(f"  <url><loc>{SITE}{u}</loc>{lm}<changefreq>weekly</changefreq></url>")
