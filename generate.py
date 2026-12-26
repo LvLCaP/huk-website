@@ -26,6 +26,7 @@ def page(
     canonical: Optional[str] = None,
     jsonld: str = "",
     og_image: str = "/assets/og.jpg",
+    robots: str = "index,follow",
 ):
     canonical = canonical or f"{SITE}{path if path.endswith('/') or path.endswith('.html') else path + '/'}"
     if path == "/":
@@ -42,7 +43,7 @@ def page(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content="{description}" />
-  <meta name="robots" content="index,follow" />
+  <meta name="robots" content="{robots}" />
   <link rel="canonical" href="{canonical}" />
   <meta name="google-adsense-account" content="{PUB}" />
   <meta property="og:type" content="website" />
@@ -178,6 +179,10 @@ OWLS_IOS = "https://apps.apple.com/us/app/id6847658247"
 TIRE_IOS = "https://apps.apple.com/us/app/id6809634550"
 PRINT_MAC = "https://apps.apple.com/us/app/id6845309687"
 OWNERLOT_IOS = "https://apps.apple.com/us/app/id6809220709"
+SYNAPSE_IOS = "https://apps.apple.com/us/app/id6841716701"
+AUTORIVIO_IOS = "https://apps.apple.com/us/app/id6844155799"
+NAIL_IOS = "https://apps.apple.com/us/app/id6836152133"
+TAZ_IOS = "https://apps.apple.com/us/app/id6802077353"
 
 PROJECTS = [
     ("/projects/print-empire/", "/assets/projects/print-empire.png", "Print Empire: 3D Print Tycoon",
@@ -198,33 +203,41 @@ PROJECTS = [
     ("/projects/cozy-stays/", "/assets/projects/cozy-stays.png", "Cozy Stays",
      "Idle rental tycoon. Host guests on your couch, keep it clean, grow to a private island.",
      [("live", "Live"), ("", "iOS", COZY_IOS)], "game"),
+    ("/projects/synapse/", "/assets/projects/synapse.png", "Synapse: Build Your Own AI",
+     "Idle tapper about growing an AI. Tap a living neural network and train it through ten eras.",
+     [("live", "Live"), ("", "iOS", SYNAPSE_IOS)], "game"),
     ("/projects/nook-sort/", "/assets/projects/nook.png", "Nook Sort",
      "Cozy book-sorting puzzle. Fill a shelf, lock the color, keep the shop.",
      [("live", "Live"), ("", "iOS", NOOK_IOS)], "game"),
-    ("/projects/sudoku-ink/", "/assets/projects/sudoku-ink.svg", "Sudoku Ink",
-     "Classic 9×9 sudoku with ink-dark grids and a clean one-thumb flow.",
-     [("review", "Waiting for review"), ("", "iOS")], "game"),
     ("/projects/crewturn/", "/assets/projects/smartbnb.png", "CrewTurn",
      "Operations hub for rental property teams. Live on the App Store.",
      [("live", "Live"), ("", "iOS", SMARTBNB_IOS)], "app"),
-    ("/projects/tucson-appliance/", "/assets/projects/tucson-appliance.png", "Tucson Appliance Repair",
-     "Book a washer, fridge, or oven repair in Tucson. Jobs, quotes, and status in one app.",
-     [("live", "Live"), ("", "iOS")], "app"),
+    ("/projects/autorivio/", "/assets/projects/autorivio.png", "AutoRivio",
+     "Find the likely cause, follow the repair guide, run the shop. For mechanics, repair shops, and car owners.",
+     [("live", "Live"), ("", "iPhone, iPad & Mac", AUTORIVIO_IOS)], "app"),
+    ("/projects/tucson-appliance/", "/assets/projects/taz-repair.png", "TAZ Repair",
+     "Request a washer, fridge, or oven repair in Tucson. Quotes, chat, and job status in one app.",
+     [("live", "Live"), ("", "iOS", TAZ_IOS)], "app"),
     ("/projects/ownerlot/", "/assets/projects/ownerlot.svg", "OwnerLot",
      "Private-owner car marketplace. List a vehicle, chat with buyers, keep the deal on the lot.",
      [("live", "Live"), ("", "iOS", OWNERLOT_IOS)], "app"),
-    ("/projects/outflow/", "/assets/projects/outflow.png", "Outflow: Subscription Tracker",
-     "See what leaves the account every month. Recurring bills, one floor number.",
-     [("review", "Waiting for review"), ("", "iOS")], "app"),
-    ("/projects/invoice-sender/", "/assets/projects/invoice-sender.svg", "Invoice Sender",
-     "Write an invoice, send it, get paid. Built for freelancers who hate extra tabs.",
-     [("review", "Waiting for review"), ("", "iOS")], "app"),
+    ("/projects/nail-paradise-master/", "/assets/projects/nail-paradise-master.png", "Nail Paradise Master",
+     "Booking app for the master of a nail studio in Phoenix. Appointments, clients, and gift cards.",
+     [("live", "Live"), ("", "iOS", NAIL_IOS)], "app"),
 ]
+# Hidden on 2026-12-25 at the owner's request: Sudoku Ink, Outflow, Invoice Sender. Their pages stay
+# reachable (200, noindex) because other listings may link to them; see hidden=True below.
 
 # Counters on the home, projects and about pages come from the list above, so they cannot go stale.
 TITLES = len(PROJECTS)
 TITLES_LIVE = sum(1 for p in PROJECTS if p[4][0][0] == "live")
 TITLES_WORD = {12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen"}.get(TITLES, str(TITLES))
+
+# Short names for the moving strip on the home page, in catalog order. One per title.
+TICKER = ["Print Empire", "Tire Empire", "Till", "Suds &amp; Pegs", "Moonlit Owls", "Cozy Stays", "Synapse", "Nook Sort",
+          "CrewTurn", "AutoRivio", "TAZ Repair", "OwnerLot", "Nail Paradise Master"]
+assert len(TICKER) == TITLES, "TICKER must list every catalog title once"
+TICKER_ROW = "".join(f"<span>{n}</span>" for n in TICKER)
 
 
 def software_ld(name, desc, url, app_id=None, category="Game", os_name="iOS"):
@@ -248,12 +261,12 @@ def software_ld(name, desc, url, app_id=None, category="Game", os_name="iOS"):
 page(
     "/",
     "Huk Interactive — Game and App Studio",
-    "Huk Interactive is an independent game and app studio in Ukraine. Current titles: Tire Empire, Till, Nook Sort, Suds & Pegs, Moonlit Owls, Cozy Stays, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "Huk Interactive is an independent game and app studio in Ukraine. Games: Tire Empire, Till, Cozy Stays, Synapse. Apps: CrewTurn, AutoRivio, OwnerLot, TAZ Repair.",
     f"""
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Moonlit Owls</span><span>Cozy Stays</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
-        <span>Tire Empire</span><span>Till</span><span>Nook Sort</span><span>Suds &amp; Pegs</span><span>Moonlit Owls</span><span>Cozy Stays</span><span>Sudoku Ink</span><span>CrewTurn</span><span>OwnerLot</span><span>Outflow</span><span>Invoice Sender</span><span>Tucson Appliance</span>
+        {TICKER_ROW}
+        {TICKER_ROW}
       </div>
     </div>
     <section class="hero" id="home">
@@ -276,7 +289,7 @@ page(
           <a class="mosaic-card is-hot" href="/projects/tire-empire/"><img src="/assets/projects/tire-empire.png" alt="" /><span>Tire Empire</span></a>
           <a class="mosaic-card" href="/projects/till/"><img src="/assets/projects/till.png" alt="" /><span>Till</span></a>
           <a class="mosaic-card" href="/projects/nook-sort/"><img src="/assets/projects/nook.png" alt="" /><span>Nook Sort</span></a>
-          <a class="mosaic-card" href="/projects/sudoku-ink/"><img src="/assets/projects/sudoku-ink.svg" alt="" /><span>Sudoku Ink</span></a>
+          <a class="mosaic-card" href="/projects/cozy-stays/"><img src="/assets/projects/cozy-stays.png" alt="" /><span>Cozy Stays</span></a>
         </div>
       </div>
     </section>
@@ -299,8 +312,8 @@ page(
         <p class="section-kicker">What we do</p>
         <h2>A studio that ships both play and product.</h2>
         <div class="feature-grid" style="margin-top:28px">
-          <article class="card" data-reveal><div class="icon">▶</div><h3>Mobile game development</h3><p>Idle factories, cashier arcade, cozy sorts, and ink-dark sudoku. Tight loops, readable juice, store-ready builds.</p></article>
-          <article class="card" data-reveal><div class="icon">⌂</div><h3>Apps for real work</h3><p>Rentals, cars, invoices, subscriptions, and a local repair shop — tools with a game-studio finish.</p></article>
+          <article class="card" data-reveal><div class="icon">▶</div><h3>Mobile game development</h3><p>Idle factories, cashier arcade, cozy sorts, and calm logic puzzles. Tight loops, readable juice, store-ready builds.</p></article>
+          <article class="card" data-reveal><div class="icon">⌂</div><h3>Apps for real work</h3><p>Rentals, auto repair shops, private car sales, appliance repair, and a nail studio’s bookings — tools with a game-studio finish.</p></article>
           <article class="card" data-reveal><div class="icon">✦</div><h3>Art, UI, and feel</h3><p>Icons you can read at thumb size. Menus that stay alive. The first ten seconds have to feel like a hit.</p></article>
           <article class="card" data-reveal><div class="icon">◎</div><h3>Live ops and ads</h3><p>AdMob, rewarded ads, IAP, and retention experiments. Monetization is part of the design, not a sticker.</p></article>
         </div>
@@ -346,7 +359,7 @@ page(
 page(
     "/projects/",
     "Projects — Huk Interactive",
-    "Current Huk Interactive catalog: Tire Empire, Till, Nook Sort, Suds & Pegs, Moonlit Owls, Cozy Stays, Sudoku Ink, CrewTurn, OwnerLot, Outflow, Invoice Sender, and Tucson Appliance Repair.",
+    "All Huk Interactive games and apps: Print Empire, Tire Empire, Till, Cozy Stays, Synapse, CrewTurn, AutoRivio, OwnerLot, TAZ Repair and more.",
     f"""
     <section class="page-hero">
       <div class="container">
@@ -373,10 +386,14 @@ page(
 
 
 def project_page(slug, name, img, status_pills, lead, body, app_id=None, category="GameApplication", extra_links="", os_name="iOS",
-                 title=None, description=None, ld=None):
+                 title=None, description=None, ld=None, hidden=False):
+    """hidden=True: the page is out of the catalog and the sitemap, answers 200, and asks search engines not to index it."""
     pills = render_pills(status_pills)
     url = f"{SITE}/projects/{slug}/"
-    ld = ld or software_ld(name, lead, url, app_id, category, os_name)
+    if hidden:
+        ld = ""
+    else:
+        ld = ld or software_ld(name, lead, url, app_id, category, os_name)
     page(
         f"/projects/{slug}/",
         title or f"{name} — Huk Interactive",
@@ -406,6 +423,7 @@ def project_page(slug, name, img, status_pills, lead, body, app_id=None, categor
         active="projects",
         jsonld=ld,
         og_image=img,
+        robots="noindex,follow" if hidden else "index,follow",
     )
 
 
@@ -1041,33 +1059,298 @@ project_page(
     "sudoku-ink",
     "Sudoku Ink",
     "/assets/projects/sudoku-ink.svg",
-    [("review", "Waiting for review"), ("", "iOS"), ("", "Puzzle")],
+    [("", "iOS"), ("", "Puzzle")],
     "Classic 9×9 sudoku with ink-dark grids. Pencil marks, one tap, no clutter.",
     """
         <p>Sudoku Ink is a straight puzzle. A dark board, bright ink, and a grid you can read on a phone in one glance. Notes stay thin. Mistakes are yours to keep or undo.</p>
         <h2>Why another sudoku</h2>
         <p>We wanted one that feels like paper without the smudge. No cartoon coach. No daily nag. Just a board, a timer if you want it, and the next puzzle.</p>
-        <p>iOS 1.0 is waiting for App Store review.</p>
+        <p>This project is not part of our current catalog. Questions: <a href="/contact/">Contact</a>.</p>
     """,
+    hidden=True,
 )
+
+# --- Shared helpers for app pages added on 2026-12-25 (Synapse, AutoRivio, Nail Paradise Master, TAZ Repair) ---
+def store_button(url, label):
+    return f'<a class="btn btn-primary" href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>'
+
+
+def shots_html(shots):
+    return '<div class="shots">' + "".join(
+        f'\n          <figure><img src="{src}" alt="{_esc(alt)}" width="440" height="956" loading="lazy" decoding="async" /></figure>'
+        for src, alt in shots
+    ) + "\n        </div>"
+
+
+def faq_html(items):
+    return "".join(f"\n        <h3>{_esc(q)}</h3>\n        <p>{_esc(a)}</p>" for q, a in items)
+
+
+def app_ld(slug, name, desc, store_url, category, os_text, img, shots=(), faq=(), app_type="SoftwareApplication", extra=None):
+    """JSON-LD for one app page: the app, its FAQ (if any) and breadcrumbs. page() wraps it in one array."""
+    url = f"{SITE}/projects/{slug}/"
+    app = {
+        "@context": "https://schema.org",
+        "@type": app_type,
+        "@id": f"{url}#app",
+        "name": name,
+        "description": desc,
+        "url": url,
+        "sameAs": [store_url],
+        "installUrl": store_url,
+        "applicationCategory": category,
+        "operatingSystem": os_text,
+        "image": f"{SITE}{img}",
+        "screenshot": [f"{SITE}{src}" for src, _ in shots],
+        "author": {"@id": f"{SITE}/#organization"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": store_url, "availability": "https://schema.org/InStock"},
+    }
+    app.update(extra or {})
+    items = [app]
+    if faq:
+        items.append({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": f"{url}#faq",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq
+            ],
+        })
+    items.append({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Projects", "item": f"{SITE}/projects/"},
+            {"@type": "ListItem", "position": 3, "name": name, "item": url},
+        ],
+    })
+    return _json.dumps(items, ensure_ascii=False)[1:-1]
+
+
+# --- Synapse: Build Your Own AI (facts checked against the 1.1 code and the App Store listing) ---
+# /synapse/ stays the support page: it is the Support and Marketing URL in the App Store listing.
+SYNAPSE_LANGS = ("English, Chinese (Simplified and Traditional), French, German, Italian, Japanese, Korean, "
+                 "Portuguese (Brazil), Russian, Spanish, Turkish and Ukrainian")
+SYNAPSE_LEAD = ("Synapse is an idle tapper for iPhone and iPad about growing an artificial intelligence. "
+                "Tap a living neural network, earn tokens, and train your model through ten eras, "
+                "from a single perceptron to a superintelligence.")
+SYNAPSE_SHOTS = [
+    ("/assets/projects/synapse/screen-1.webp", "The neural network fires signals between glowing layers while a training run to Multimodal Model is 65% done."),
+    ("/assets/projects/synapse/screen-2.webp", "Compute tab: Old Laptop, Gaming GPU, GPU Rack and Data Center, each with its income and price in tokens."),
+    ("/assets/projects/synapse/screen-3.webp", "Daily bonus: day 4 of a seven-day streak, ready to claim."),
+    ("/assets/projects/synapse/screen-4.webp", "Synapse Store with Lab Pass, Founder's License, Starter Lab and three packs of chips."),
+]
+SYNAPSE_FAQ = [
+    ("What is Synapse?",
+     "Synapse: Build Your Own AI is an idle tapper game for iPhone and iPad. You tap a glowing neural network, earn tokens, spend them on data, compute and research, and train your model into the next era. It is made by Huk Interactive, a small independent studio from Ukraine."),
+    ("Is Synapse a real AI app?",
+     "No, it is a game. The lines your AI says in the terminal are written in advance. The game does not run a language model and does not send anything you do to an AI service."),
+    ("What are the ten eras?",
+     "Perceptron, Markov Chain, Recurrent Net, LSTM, Transformer, Large Language Model, Multimodal, Autonomous Agent, AGI and Superintelligence. Each era grows the network, multiplies your income and unlocks new upgrades."),
+    ("Do I earn while the game is closed?",
+     "Yes. Your compute keeps earning at half the usual rate for up to 2 hours. Founder's License extends that to 8 hours. Lab Pass gives the full rate for up to 8 hours."),
+    ("What happens when I open-source my model?",
+     "You can release the model once you reach the Large Language Model era. The run starts again from Perceptron without your tokens and upgrades. You keep your chips, themes and Citations, and every Citation adds 10% to your income for good."),
+    ("Does Synapse work offline?",
+     "Yes. The game itself works without an internet connection. Ads, video rewards and purchases need one."),
+    ("Does Synapse have ads?",
+     "Yes, from Google AdMob. Most are videos you choose to watch for a reward, such as double income for 15 minutes or a free bonus every 10 minutes. A full-screen ad can also appear after a new era or after you release your model: never in your first ten minutes of play, and at least four minutes apart. There is no banner. Lab Pass and Founder's License turn all ads off and give the rewards at once."),
+    ("What can I buy in Synapse?",
+     "Everything is optional. Lab Pass is a weekly or monthly subscription: an auto-tapper, full offline earnings for up to 8 hours, 30 chips every day and rewards without ads. One-time purchases are Founder's License (double income and no ads), Starter Lab (300 chips, the Solar Flare theme and two hours of income at once) and packs of chips. The App Store shows the price in your currency before you pay."),
+    ("Where is my progress saved?",
+     "Only on your iPhone or iPad. The game has no account and no cloud save, so progress does not move between devices, and deleting the app deletes it."),
+    ("Is Synapse suitable for kids?",
+     "Synapse is rated 4+ on the App Store, but it is not made for children under 13. It shows ads and offers in-app purchases, so younger children should play with a parent nearby."),
+    ("Which devices and languages does Synapse support?",
+     f"iPhone and iPad with iOS or iPadOS 17 or later. Languages: {SYNAPSE_LANGS}."),
+]
+
+project_page(
+    "synapse",
+    "Synapse: Build Your Own AI",
+    "/assets/projects/synapse.png",
+    [("live", "Live on the App Store"), ("", "iPhone & iPad", SYNAPSE_IOS), ("", "Idle tapper")],
+    SYNAPSE_LEAD,
+    f"""
+        <h2>At a glance</h2>
+        <ul>
+          <li><b>What it is:</b> an idle tapper game about building an AI. It is a game, not an AI tool.</li>
+          <li><b>Devices:</b> iPhone and iPad, iOS and iPadOS 17 or later.</li>
+          <li><b>Price:</b> free download with ads, optional in-app purchases and an optional subscription.</li>
+          <li><b>Age rating:</b> 4+ on the App Store.</li>
+          <li><b>Languages:</b> {SYNAPSE_LANGS}.</li>
+          <li><b>Offline:</b> works without an internet connection.</li>
+          <li><b>Account:</b> none. Progress stays on your device.</li>
+          <li><b>Developer:</b> Huk Interactive (App Store seller name: Vitalii Huk).</li>
+        </ul>
+        <h2>How it plays</h2>
+        <p>There is no big button. You tap the network itself: every tap fires a neuron, the signal races through the layers, and chain reactions pay out in tokens.</p>
+        <ul>
+          <li><b>Spend tokens.</b> Buy data, compute and research. An old laptop comes first; data centers, orbital clusters and Dyson swarms come later.</li>
+          <li><b>Run training.</b> Launch a training run, watch the loss curve fall, and tap to speed it up. When it ends, your model enters the next era.</li>
+          <li><b>Tap smart.</b> Fast taps build Focus, a combo multiplier. Golden Insights multiply income by seven for a short time. Hallucinations need fixing before they slip through.</li>
+          <li><b>Listen to it.</b> A terminal shows what your AI thinks, and it makes more sense as you train it.</li>
+          <li><b>Open-source it.</b> Release your model for permanent Citations and start a stronger run.</li>
+          <li><b>Come back.</b> Compute earns while the game is closed, and a daily bonus grows over a seven-day streak.</li>
+        </ul>
+        <h2>Screenshots</h2>
+        {shots_html(SYNAPSE_SHOTS)}
+        <p>{store_button(SYNAPSE_IOS, "Download Synapse on the App Store")}</p>
+        <h2 id="support">Support</h2>
+        <p>Purchases, refunds, ad choices and contact are on the <a href="/synapse/">Synapse support page</a>.</p>
+        <h2 id="faq">Frequently asked questions</h2>{faq_html(SYNAPSE_FAQ)}
+        <p><a href="/synapse/privacy/">Synapse Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></p>
+        <p class="breadcrumbs">Page updated <time datetime="2026-12-25">December 25, 2026</time>.</p>
+    """,
+    extra_links=store_button(SYNAPSE_IOS, "Get it on the App Store"),
+    title="Synapse: Build Your Own AI — Idle Neural Network Game",
+    description="Synapse is an idle tapper for iPhone and iPad: tap a living neural network and train it through ten eras, from Perceptron to Superintelligence. FAQ.",
+    ld=app_ld(
+        "synapse", "Synapse: Build Your Own AI", SYNAPSE_LEAD, SYNAPSE_IOS, "GameApplication",
+        "iOS 17.0 or later, iPadOS 17.0 or later", "/assets/projects/synapse.png", SYNAPSE_SHOTS, SYNAPSE_FAQ,
+        app_type=["SoftwareApplication", "VideoGame"],
+        extra={
+            "alternateName": "Synapse",
+            "applicationSubCategory": "Idle tapper game",
+            "genre": ["Simulation", "Casual"],
+            "gamePlatform": ["iPhone", "iPad"],
+            "playMode": "SinglePlayer",
+            "contentRating": "4+",
+            "inLanguage": ["en", "zh-Hans", "zh-Hant", "fr", "de", "it", "ja", "ko", "pt-BR", "ru", "es", "tr", "uk"],
+            "softwareHelp": {"@type": "WebPage", "url": f"{SITE}/synapse/"},
+            "publisher": {"@id": f"{SITE}/#organization"},
+        },
+    ),
+)
+
+# --- AutoRivio (short catalog entry: the product site, policies and support live on autorivio.com) ---
+AUTORIVIO_SITE = "https://autorivio.com/"
+AUTORIVIO_LEAD = ("AutoRivio is an iPhone, iPad and Mac app that helps mechanics, repair shops and car owners "
+                  "work out what is wrong with a car, fix it, and run the shop around the work.")
+AUTORIVIO_SHOTS = [
+    ("/assets/projects/autorivio/screen-1.webp", "Likely causes of squealing brakes, ranked by likelihood with difficulty and time for each."),
+    ("/assets/projects/autorivio/screen-2.webp", "A yes/no diagnostic flowchart for an overheating engine."),
+    ("/assets/projects/autorivio/screen-3.webp", "Company tab with the cars in the shop and the status of each repair order."),
+    ("/assets/projects/autorivio/screen-4.webp", "A repair order with its status, technician and customer updates."),
+]
+
+project_page(
+    "autorivio",
+    "AutoRivio",
+    "/assets/projects/autorivio.png",
+    [("live", "Live on the App Store"), ("", "iPhone, iPad & Mac", AUTORIVIO_IOS), ("", "Auto repair")],
+    AUTORIVIO_LEAD,
+    f"""
+        <p>AutoRivio has its own website. Features, plans, help and policies are on <a href="{AUTORIVIO_SITE}">autorivio.com</a>; this page is the short version.</p>
+        <h2>What it does</h2>
+        <ul>
+          <li><b>Finds a likely cause.</b> Describe the problem or enter a trouble code, then follow a yes/no flowchart that starts with the easy checks.</li>
+          <li><b>Shows the repair.</b> Step-by-step guides with safety notes, tools and parts. It is general guidance, not factory repair data.</li>
+          <li><b>Keeps a garage.</b> Cars with VIN details, recalls, mileage and maintenance, synced through your own iCloud.</li>
+          <li><b>Runs the shop.</b> Repair orders from estimate to payment, team roles, parts inventory and reports, in sync on iPhone, iPad and Mac.</li>
+        </ul>
+        <p>The download is free, and so are search and likely causes. Guides, flowcharts and shop tools come with an optional subscription. There are no ads and no tracking.</p>
+        <h2>Screenshots</h2>
+        {shots_html(AUTORIVIO_SHOTS)}
+        <p>{store_button(AUTORIVIO_IOS, "Download AutoRivio on the App Store")} <a class="btn btn-ghost" href="{AUTORIVIO_SITE}">Visit autorivio.com</a></p>
+        <p><a href="https://autorivio.com/support">Support</a> · <a href="https://autorivio.com/privacy">Privacy Policy</a> · <a href="https://autorivio.com/terms">Terms of Use</a></p>
+    """,
+    extra_links=f'{store_button(AUTORIVIO_IOS, "Get it on the App Store")} <a class="btn btn-ghost" href="{AUTORIVIO_SITE}">autorivio.com</a>',
+    title="AutoRivio by Huk Interactive",
+    description="AutoRivio is the Huk Interactive app for mechanics, repair shops and car owners on iPhone, iPad and Mac. Product site, help and policies: autorivio.com.",
+    # The app entity belongs to autorivio.com, so the @id and url point there and search engines see one product.
+    ld=app_ld(
+        "autorivio", "AutoRivio", AUTORIVIO_LEAD, AUTORIVIO_IOS, "BusinessApplication",
+        "iOS 18.0 or later, iPadOS 18.0 or later, macOS", "/assets/projects/autorivio.png", AUTORIVIO_SHOTS,
+        extra={"@id": "https://autorivio.com/#app", "url": AUTORIVIO_SITE},
+    ),
+)
+
+# --- Nail Paradise Master (work app of one studio; policies and support live on nailparadisestudio.com) ---
+NAIL_SITE = "https://nailparadisestudio.com/"
+NAIL_LEAD = ("Nail Paradise Master is the work app for the master of Nail Paradise Studio, a nail studio in Phoenix, Arizona. "
+             "It keeps the studio’s bookings, clients and gift cards on one iPhone.")
+NAIL_SHOTS = [
+    ("/assets/projects/nail-paradise-master/screen-1.webp", "Today tab: new website bookings waiting for confirmation and the appointments of the day."),
+    ("/assets/projects/nail-paradise-master/screen-2.webp", "A booking with date, service and price, and buttons to confirm, mark as a no-show, decline or cancel."),
+    ("/assets/projects/nail-paradise-master/screen-3.webp", "Calendar with waiting, confirmed and full days in December 2026."),
+    ("/assets/projects/nail-paradise-master/screen-4.webp", "Gift cards: scan a QR code, answer requests and see issued cards."),
+]
+
+project_page(
+    "nail-paradise-master",
+    "Nail Paradise Master",
+    "/assets/projects/nail-paradise-master.png",
+    [("live", "Live on the App Store"), ("", "iOS", NAIL_IOS), ("", "Studio bookings")],
+    NAIL_LEAD,
+    f"""
+        <p>The app is for the studio’s master only: sign-in is with the studio’s PIN, and there is no public sign-up. Clients do not need it. They book on the studio’s website, <a href="{NAIL_SITE}">nailparadisestudio.com</a>.</p>
+        <h2>What it does</h2>
+        <ul>
+          <li><b>Today.</b> The day’s appointments and the next seven days at a glance.</li>
+          <li><b>Website bookings.</b> Confirm a new booking with one tap, and the client gets an email. Move it, cancel it, or mark it as done or a no-show.</li>
+          <li><b>Calendar.</b> Block a lunch break or a whole day, and the website stops offering that time.</li>
+          <li><b>Clients.</b> Contacts, visit history and private notes.</li>
+          <li><b>Messages.</b> A ready confirmation text opens in Messages, and an inbox collects what people send through the website.</li>
+          <li><b>Gift cards.</b> Issue a card once it is paid and redeem it by scanning its QR code.</li>
+        </ul>
+        <p>Free, for iPhone with iOS 17 or later, in English, Ukrainian and Russian.</p>
+        <h2>Screenshots</h2>
+        <p>The names and contacts in the screenshots are sample data.</p>
+        {shots_html(NAIL_SHOTS)}
+        <p>{store_button(NAIL_IOS, "View Nail Paradise Master on the App Store")} <a class="btn btn-ghost" href="{NAIL_SITE}">Book at the studio</a></p>
+        <p><a href="{NAIL_SITE}">Support and studio contacts</a> · <a href="https://nailparadisestudio.com/privacy/">Privacy Policy</a> · <a href="https://nailparadisestudio.com/terms/">Terms</a></p>
+    """,
+    extra_links=store_button(NAIL_IOS, "Get it on the App Store"),
+    title="Nail Paradise Master — Booking App for a Nail Studio",
+    description="Nail Paradise Master is the iPhone work app of Nail Paradise Studio in Phoenix, Arizona: confirm website bookings, plan the day, keep clients and gift cards.",
+    ld=app_ld(
+        "nail-paradise-master", "Nail Paradise Master", NAIL_LEAD, NAIL_IOS, "BusinessApplication",
+        "iOS 17.0 or later", "/assets/projects/nail-paradise-master.png", NAIL_SHOTS,
+        extra={"inLanguage": ["en", "uk", "ru"]},
+    ),
+)
+
+# --- TAZ Repair (called Tucson Appliance Repair before; the address stays because the App Store and other sites may link to it) ---
+TAZ_LEAD = ("TAZ Repair is an iPhone and iPad app for requesting appliance repair in Tucson, Arizona. "
+            "Send photos and your address, get a quote, and follow the job until the machine works again.")
+TAZ_SHOTS = [
+    ("/assets/projects/taz-repair/screen-1.webp", "New request: pick the appliance, describe the problem, add photos and an address."),
+    ("/assets/projects/taz-repair/screen-2.webp", "List of repairs: a dishwasher quote to review, an invoice for a refrigerator and a washer request in progress."),
+    ("/assets/projects/taz-repair/screen-3.webp", "A repair quote with what is included, and buttons to accept or decline."),
+]
 
 project_page(
     "tucson-appliance",
-    "Tucson Appliance Repair",
-    "/assets/projects/tucson-appliance.png",
-    [("live", "Ready for distribution"), ("", "iOS"), ("", "App")],
-    "Book a washer, fridge, or oven repair in Tucson. Track the job from quote to fixed.",
-    """
-        <p>Tucson Appliance Repair is the shop app for people in Tucson who need a machine working again. Pick the appliance, drop a ZIP we serve, send photos, and follow the job.</p>
-        <h2>What it does</h2>
+    "TAZ Repair",
+    "/assets/projects/taz-repair.png",
+    [("live", "Live on the App Store"), ("", "iPhone & iPad", TAZ_IOS), ("", "Appliance repair")],
+    TAZ_LEAD,
+    f"""
+        <h2>How it works</h2>
         <ul>
-          <li>Request a diagnostic or a repair</li>
-          <li>See quotes and status without a phone tag</li>
-          <li>Keep the job history on the phone</li>
+          <li><b>Request.</b> Pick a washer, dryer, refrigerator, freezer, dishwasher, oven, range or cooktop, describe the problem and add photos.</li>
+          <li><b>Quote.</b> A technician reviews the request and sends a quote. You accept or decline it in the app before any work starts.</li>
+          <li><b>Follow the job.</b> Chat about the repair and see before-and-after photos.</li>
+          <li><b>Pay after the repair.</b> You pay the shop directly, by Zelle, cash or another method it lists, and mark the invoice paid.</li>
         </ul>
-        <p>Version 1.0.0 is ready for distribution.</p>
+        <h2>Where it works</h2>
+        <p>Tucson and nearby Pima County, including Oro Valley, Marana, Sahuarita, Vail and Green Valley. The app accepts requests only from the ZIP codes the shop serves.</p>
+        <p>Free, for iOS and iPadOS 17 or later, in English, Spanish and 10 more languages. Not a licensed contractor.</p>
+        <h2>Screenshots</h2>
+        <p>The names, addresses and prices in the screenshots are examples.</p>
+        {shots_html(TAZ_SHOTS)}
+        <p>{store_button(TAZ_IOS, "Download TAZ Repair on the App Store")}</p>
+        <p><a href="https://tucson-appliance-huk.web.app/support">Support</a> · <a href="https://tucson-appliance-huk.web.app/privacy">Privacy Policy</a> · <a href="https://tucson-appliance-huk.web.app/terms">Terms</a></p>
     """,
-    category="BusinessApplication",
+    extra_links=store_button(TAZ_IOS, "Get it on the App Store"),
+    title="TAZ Repair — Appliance Repair App for Tucson, AZ",
+    description="TAZ Repair is an iPhone and iPad app for washer, dryer, refrigerator, dishwasher and oven repair in Tucson, AZ. Send photos, get a quote, follow the job.",
+    ld=app_ld(
+        "tucson-appliance", "TAZ Repair", TAZ_LEAD, TAZ_IOS, "LifestyleApplication",
+        "iOS 17.0 or later, iPadOS 17.0 or later", "/assets/projects/taz-repair.png", TAZ_SHOTS,
+    ),
 )
 
 project_page(
@@ -1095,28 +1378,30 @@ project_page(
     "outflow",
     "Outflow: Subscription Tracker",
     "/assets/projects/outflow.png",
-    [("review", "Waiting for review"), ("", "iOS"), ("", "App")],
+    [("", "iOS"), ("", "App")],
     "Add rent, Netflix, and the gym once. Outflow shows the monthly floor you cannot spend twice.",
     """
         <p>Outflow is a subscription tracker. Recurring bills go in. The home screen shows what leaves this month and this year. Three items stay free. The fourth opens Outflow Pro — a one-time unlock, with restore.</p>
         <h2>The point</h2>
         <p>People forget the small ones. Outflow makes the floor visible before payday, not after the statement.</p>
-        <p>iOS 1.0 is waiting for App Store review.</p>
+        <p>This project is not part of our current catalog. Questions: <a href="/contact/">Contact</a>.</p>
     """,
     category="FinanceApplication",
+    hidden=True,
 )
 
 project_page(
     "invoice-sender",
     "Invoice Sender",
     "/assets/projects/invoice-sender.svg",
-    [("review", "Waiting for review"), ("", "iOS"), ("", "App")],
+    [("", "iOS"), ("", "App")],
     "Write an invoice, send it, get paid. Built for freelancers who want one screen, not a suite.",
     """
         <p>Invoice Sender is a small invoicing app. Create a document, add lines, send it. The list of invoices stays on the device. No extra tabs if you do not need them.</p>
-        <p>iOS 1.0 is waiting for App Store review.</p>
+        <p>This project is not part of our current catalog. Questions: <a href="/contact/">Contact</a>.</p>
     """,
     category="BusinessApplication",
+    hidden=True,
 )
 
 # --- About ---
@@ -1129,7 +1414,7 @@ page(
       <div class="container">
         <p class="breadcrumbs"><a href="/">Home</a> / About</p>
         <h1>A small studio that still ships.</h1>
-        <p class="lead">Three people in Ukraine. {TITLES_WORD} titles in the catalog — idle factories, cozy puzzles, and tools for rentals, cars, invoices, and a Tucson shop.</p>
+        <p class="lead">Three people in Ukraine. {TITLES_WORD} titles in the catalog — idle factories, cozy puzzles, and tools for rentals, car repair, private car sales, appliance repair, and a nail studio.</p>
       </div>
     </section>
     <section>
@@ -1298,7 +1583,7 @@ page(
         <p>For Google’s own controls, see <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies in advertising</a>. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
 
         <h2>3. Our games and apps</h2>
-        <p>Most of our apps have no account and keep progress on your device. Some games, such as Till: Make Change, Nook Sort, Suds &amp; Pegs, Moonlit Owls and Cozy Stays, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/projects/moonlit-owls/privacy/">Moonlit Owls</a>, <a href="/projects/cozy-stays/privacy/">Cozy Stays</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. CrewTurn’s policy is at <a href="https://crewturn.hukinteractive.com/privacy/">crewturn.hukinteractive.com/privacy</a>. Each App Store listing also shows the app’s privacy details.</p>
+        <p>Most of our games have no account and keep progress on your device. Apps with an account or a team, such as CrewTurn, AutoRivio and TAZ Repair, also store data on servers, as their own policies describe. Some games, such as Till: Make Change, Nook Sort, Suds &amp; Pegs, Moonlit Owls, Cozy Stays and Synapse, show ads from Google AdMob. Where the law requires it (for example in the EEA, the UK and Switzerland) these games ask for consent through Google’s consent form, and on iOS they ask your permission before using the advertising identifier (App Tracking Transparency). Purchases are processed by Apple. Apps with their own policy page: <a href="/projects/suds-and-pegs/privacy/">Suds &amp; Pegs</a>, <a href="/projects/moonlit-owls/privacy/">Moonlit Owls</a>, <a href="/projects/cozy-stays/privacy/">Cozy Stays</a>, <a href="/synapse/privacy/">Synapse</a>, <a href="/ninebox/privacy/">NineBox</a>, <a href="/neatproof/privacy/">NeatProof</a>. Policies on other addresses: <a href="https://crewturn.hukinteractive.com/privacy/">CrewTurn</a>, <a href="https://autorivio.com/privacy">AutoRivio</a>, <a href="https://tucson-appliance-huk.web.app/privacy">TAZ Repair</a>, <a href="https://nailparadisestudio.com/privacy/">Nail Paradise Master</a>. Each App Store listing also shows the app’s privacy details.</p>
 
         <h2>4. Who processes data for us (subprocessors)</h2>
         <ul>
@@ -1502,12 +1787,12 @@ urls = [
     "/projects/moonlit-owls/privacy/",
     "/projects/cozy-stays/",
     "/projects/cozy-stays/privacy/",
-    "/projects/sudoku-ink/",
+    "/projects/synapse/",
     "/projects/crewturn/",
+    "/projects/autorivio/",
     "/projects/tucson-appliance/",
     "/projects/ownerlot/",
-    "/projects/outflow/",
-    "/projects/invoice-sender/",
+    "/projects/nail-paradise-master/",
     "/about/",
     "/blog/",
     "/blog/fantasy-ui-integration/",
@@ -1525,7 +1810,9 @@ sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.
 LASTMOD = {
     "/projects/till/": "2026-12-21",
     **dict.fromkeys(["/", "/projects/", "/projects/cozy-stays/", "/projects/cozy-stays/privacy/", "/projects/print-empire/",
-                     "/projects/tire-empire/", "/projects/moonlit-owls/", "/projects/ownerlot/", "/about/", "/privacy/"], "2026-12-25"),
+                     "/projects/tire-empire/", "/projects/moonlit-owls/", "/projects/ownerlot/", "/about/", "/privacy/",
+                     "/projects/synapse/", "/projects/autorivio/", "/projects/nail-paradise-master/", "/projects/tucson-appliance/",
+                     "/synapse/", "/synapse/privacy/"], "2026-12-25"),
 }
 for u in urls:
     lm = f"<lastmod>{LASTMOD[u]}</lastmod>" if u in LASTMOD else ""
@@ -1538,7 +1825,8 @@ for u, freq in [
     ("/synapse/", "weekly"),
     ("/synapse/privacy/", "weekly"),
 ]:
-    sitemap.append(f"  <url><loc>{SITE}{u}</loc><changefreq>{freq}</changefreq></url>")
+    lm = f"<lastmod>{LASTMOD[u]}</lastmod>" if u in LASTMOD else ""
+    sitemap.append(f"  <url><loc>{SITE}{u}</loc>{lm}<changefreq>{freq}</changefreq></url>")
 sitemap.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
 print("wrote sitemap.xml")
